@@ -104,6 +104,9 @@ services:
             else
               echo "$APP_HOST {";
               echo "  reverse_proxy web:3000";
+              echo "  tls {";
+              echo "    key_type p384";
+              echo "  }";
               echo "}";
             fi
           fi
