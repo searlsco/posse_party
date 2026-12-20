@@ -10,6 +10,8 @@ I was originally going to charge for it as a traditionally-hosted SaaS product, 
 
 ## Deployment
 
+[Get started on posseparty.com](https://posseparty.com/docs/) for a walkthrough from installation to your first crosspost, including illustrated guides for each social network.
+
 A [Docker image for POSSE Party](https://github.com/searlsco/posse_party/pkgs/container/posse_party) is hosted on the GitHub Container Registry. You should be able to run it on anything that can host Docker containers.
 
 To get started quickly, SSH into your server and run:

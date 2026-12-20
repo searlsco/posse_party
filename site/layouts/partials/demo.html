@@ -1,0 +1,28 @@
+<section id="demo" class="border-y-2 bg-lilac px-5 py-14 text-center sm:py-20">
+  <h2 class="font-serif text-5xl font-bold tracking-[-0.06em] sm:text-7xl">How much time <em>you got?</em></h2>
+  <p class="mt-4 text-lg">Take a look around or pick a video tour with Justin.</p>
+  <div class="mx-auto mt-7 flex max-w-4xl flex-wrap justify-center gap-2 font-bold sm:gap-3">
+    {{ range $demo := slice
+      (slice "Screenshot" "")
+      (slice "1 min" "73OBp4-AQDc")
+      (slice "5 min" "FT4234P7NGc")
+      (slice "10 min" "Pb8_jaOmMN4")
+      (slice "15 min" "08UwvMfF8Rg")
+      (slice "20 min" "DQbmSDzSoKM")
+    }}
+      {{ $id := index $demo 1 }}
+      <a href="{{ if $id }}https://www.youtube.com/watch?v={{ $id }}{{ else }}/img/posts-light.webp{{ end }}" data-video="{{ $id }}" {{ if not $id }}aria-current="true"{{ end }}
+        class="rounded-full border-2 bg-paper px-3 py-2 text-sm hover:bg-white aria-current:bg-lemon sm:px-5 sm:text-base">{{ index $demo 0 }}</a>
+    {{ end }}
+  </div>
+  <div class="mx-auto mt-8 max-w-4xl overflow-hidden rounded-xl border-2 bg-white shadow-[5px_5px_0_var(--color-ink)]">
+    <a href="/img/posts-light.webp" aria-label="Open the full screenshot">
+      <picture>
+        <source media="(max-width: 639px)" srcset="/img/posts-mobile-light.webp" width="2074" height="1508">
+        <img src="/img/posts-light.webp" width="3154" height="2152" alt="The POSSE Party Posts screen shows the status of each crosspost." loading="lazy">
+      </picture>
+    </a>
+    <iframe class="aspect-video w-full" hidden title="POSSE Party video demo" allowfullscreen></iframe>
+  </div>
+</section>
+<script src="/js/homepage.js" defer></script>

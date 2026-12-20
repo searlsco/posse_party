@@ -1,4 +1,50 @@
 baseURL = 'https://posseparty.com/'
-languageCode = 'en-us'
 title = 'POSSE Party'
 disableKinds = ['taxonomy', 'term']
+
+[outputs]
+  section = ['html']
+
+[params]
+  repo = 'https://github.com/searlsco/posse_party'
+  platforms = [
+    { name = "Bluesky", guide = "bsky" },
+    { name = "Mastodon", guide = "mastodon" },
+    { name = "Threads", guide = "threads" },
+    { name = "Instagram", guide = "instagram" },
+    { name = "Facebook", guide = "facebook" },
+    { name = "LinkedIn", guide = "linkedin" },
+    { name = "YouTube", guide = "youtube" },
+    { name = "X", guide = "x" }
+  ]
+
+# Publish the same Markdown, screenshots and icons as the repository and app.
+[[module.mounts]]
+  source = 'content'
+  target = 'content'
+[[module.mounts]]
+  source = '../docs'
+  target = 'content/docs'
+[[module.mounts]]
+  source = '../DEPLOY.md'
+  target = 'content/docs/deploy.md'
+[[module.mounts]]
+  source = '../CHANGELOG.md'
+  target = 'content/docs/changelog.md'
+[[module.mounts]]
+  source = 'static'
+  target = 'static'
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+[[module.mounts]]
+  source = '../app/assets/images/icons'
+  target = 'assets/icons'
+
+[markup.tableOfContents]
+  endLevel = 3
+[markup.highlight]
+  style = 'dracula'
+
+[security.exec]
+  allow = ['^tailwindcss$', '^go$', '^git$', '^node$']

@@ -16,8 +16,8 @@ All four values come from your X developer app’s **Keys and tokens** page.
 1. [Sign up for an X developer account](#1-sign-up-for-an-x-developer-account)
 2. [Configure your X project](#2-configure-your-x-project)
 3. [Configure your app and user authentication](#3-configure-your-app-and-user-authentication)
-4. [Generate API keys and access tokens and add them to POSSE Party](#4-generate-api-keys-and-access-tokens-and-add-them-to-posse-party)
-4. [Add X to POSSE Party](#5-add-x-to-posse-party)
+4. [Generate API keys and access tokens](#4-generate-api-keys-and-access-tokens)
+5. [Add X to POSSE Party](#5-add-x-to-posse-party)
 
 ### 1. Sign Up for an X Developer Account
 

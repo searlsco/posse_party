@@ -1,12 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-pt-6">
   <head>
     {{ partial "head.html" . }}
-    {{ block "extra_head" . }}{{ end }}
   </head>
-  <body class="{{ with .Params.body_class }}{{ . }}{{ end }}">
-    <main class="container mx-auto">
+  <body class="bg-paper text-ink selection:bg-lemon selection:text-ink [&_a]:underline-offset-4 [&_button]:cursor-pointer">
+    <a class="sr-only focus:not-sr-only focus:p-3" href="#main">Skip to content</a>
+    <header class="border-b-2">
+      <nav aria-label="Main" class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-9 sm:py-5 lg:px-14">
+        {{ partial "brand.html" }}
+        <div class="flex items-center gap-4 text-sm font-bold sm:gap-8 sm:text-base lg:gap-10 [&_a:hover]:text-grape">
+          <a class="hidden sm:block" href="/#how-it-works">How it works</a>
+          <a class="hidden md:block" href="/#demo">Demo</a>
+          <a href="/docs/" {{ if eq .Section "docs" }}class="text-grape"{{ end }}>Docs</a>
+          <a href="{{ site.Params.repo }}" class="flex items-center gap-1 rounded-full border-2 px-3 py-1.5 sm:px-5 sm:py-2">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
       {{ block "main" . }}{{ end }}
     </main>
+    <footer class="border-t-2">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-9 sm:px-9 lg:px-14">
+        {{ partial "brand.html" }}
+        <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold [&_a:hover]:underline">
+          <a href="/#how-it-works">How it works</a>
+          <a href="/#demo">Demo</a>
+          <a href="/docs/">Docs</a>
+          <a href="{{ site.Params.repo }}">GitHub</a>
+          <a href="/index.xml">Updates via RSS</a>
+          <a href="{{ site.Params.repo }}#license">License</a>
+        </nav>
+        <a href="https://searls.co/" class="text-sm hover:underline">© {{ now.Year }} Searls LLC</a>
+      </div>
+    </footer>
   </body>
 </html>

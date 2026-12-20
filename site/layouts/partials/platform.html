@@ -1,0 +1,5 @@
+{{ $icon := resources.Get (printf "icons/%s.svg" (lower .name)) }}
+<a href="/docs/account_setup/{{ .guide }}/" class="inline-flex items-center gap-2 hover:text-grape hover:underline">
+  <span aria-hidden="true" class="[&_svg]:size-[1.5em] [&_svg]:fill-current">{{ $icon.Content | safeHTML }}</span>
+  {{ if eq .name "X" }}X (Twitter){{ else }}{{ .name }}{{ end }}
+</a>
