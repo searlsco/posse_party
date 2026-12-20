@@ -1,11 +1,13 @@
-{{/* The phone and Possy share one texture. Only the phone moves. */}}
+{{/* The phone and Possy move independently, using the same texture. */}}
 <div class="@container relative flow-root mx-auto mt-4 w-[min(63vw,18rem)] self-end max-md:max-w-[max(11rem,27svh)] md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:w-full md:max-w-[34rem] md:translate-y-[6%]">
   <time data-clock datetime="03:07" class="absolute inset-x-0 top-0 flex items-start justify-center text-[27cqw] leading-none font-semibold tracking-[-0.043em] text-ink/50 tabular-nums md:-top-[17%]">
     <span>3:07</span> <span class="mt-[0.53em] ml-[0.16em] text-[0.26em] tracking-tight text-ink/65">AM</span>
   </time>
   <div class="relative max-md:mt-[17cqw]">
-    <img src="/img/possy-morning.webp" alt="An exhausted Possy nurses a coffee next to his phone." width="1254" height="1254" fetchpriority="high"
-      class="relative [clip-path:polygon(0_0,100%_0,100%_100%,32.7%_100%,32.7%_94%,30%_92.2%,14%_87.6%,12%_87.6%,4.3%_88.8%,0_88.8%)]">
+    <div data-morning class="relative [clip-path:polygon(0_-10%,100%_-10%,100%_100%,32.7%_100%,32.7%_94%,30%_92.2%,14%_87.6%,12%_87.6%,4.3%_88.8%,0_88.8%)]">
+      <img src="/img/possy-morning.webp" alt="An exhausted Possy nurses a coffee next to his phone." width="1254" height="1254" fetchpriority="high">
+      <canvas hidden aria-hidden="true" width="1254" height="1380" class="pointer-events-none absolute bottom-0 left-0 w-full"></canvas>
+    </div>
     <img data-phone src="/img/possy-morning.webp" alt="" width="1254" height="1254"
       class="absolute inset-0 origin-[17%_93%] [clip-path:polygon(0_88.6%,4%_88.6%,11.8%_87.25%,14%_87.25%,30.5%_92%,32.9%_93.4%,32.9%_100%,0_100%)]">
     <button data-notifications type="button" disabled aria-label="Pause phone notifications" title="Pause phone notifications"

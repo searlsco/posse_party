@@ -1,9 +1,10 @@
+import { idle } from './idle.js'
 import { watchReader } from './gaze.js'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 // Run only the scenes currently on screen. Each one returns its own cleanup.
-function scene (element, play, margin = '0px') {
+function scene (element, play, { rootMargin = '0px', threshold = 0 } = {}) {
   let stop
   let visible = false
 
@@ -17,9 +18,9 @@ function scene (element, play, margin = '0px') {
   }
 
   const observer = new window.IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
+    visible = entry.isIntersecting && entry.intersectionRatio >= threshold
     update()
-  }, { rootMargin: margin })
+  }, { rootMargin, threshold })
   observer.observe(element)
   reducedMotion.addEventListener('change', update)
   document.addEventListener('visibilitychange', update)
@@ -210,6 +211,8 @@ if (!reducedMotion.matches) {
 }
 
 const clearPhone = document.querySelector('[data-clear-phone]')
+const hero = document.querySelector('[data-morning]')
+scene(hero, idle(hero), { threshold: 0.4 })
 scene(clearPhone, notifications(clearPhone))
 scene(peek, watchReader(peek))
-scene(document.querySelector('[data-sleep]'), nap, '160px')
+scene(document.querySelector('[data-sleep]'), nap, { rootMargin: '160px' })

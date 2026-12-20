@@ -1,3 +1,5 @@
+import { portrait, surface } from './portrait.js'
+
 // Coordinates are pixels in the 512 × 560 portrait. Sculpt the snout,
 // cheeks, hat and ears at different depths so the nose leads each turn.
 const vertex = `#version 300 es
@@ -6,23 +8,9 @@ uniform float roll;
 out vec2 pixel;
 out float light;
 
-float dome(vec2 centre, vec2 radius) {
-  vec2 p = (pixel - centre) / radius;
-  float h = max(0., 1. - dot(p, p));
-  return h * h;
-}
-
-mat2 rotate(float angle) {
-  float c = cos(angle), s = sin(angle);
-  return mat2(c, -s, s, c);
-}
-
+${surface}
 void main() {
-  // Two triangles per 8px square.
-  const vec2 corners[6] = vec2[6](vec2(0,0), vec2(1,0), vec2(0,1),
-                                vec2(0,1), vec2(1,0), vec2(1,1));
-  int cell = gl_VertexID / 6;
-  pixel = 8. * (vec2(cell % 64, cell / 64) + corners[gl_VertexID % 6]);
+  pixel = grid(64, 8.);
   float depth = 136. * dome(vec2(247,327), vec2(243,231))
               + 123. * dome(vec2(234,412), vec2(122,112))
               +  40. * dome(vec2(290,152), vec2(112,130))
@@ -90,27 +78,9 @@ void main() {
 }`
 
 export function makeFace (canvas, image) {
-  const gl = canvas.getContext('webgl2', { antialias: false })
-  if (!gl) return null
-
-  const program = gl.createProgram()
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
-    const shader = gl.createShader(type)
-    gl.shaderSource(shader, source)
-    gl.compileShader(shader)
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader))
-    gl.attachShader(program, shader)
-    gl.deleteShader(shader)
-  }
-  gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program))
-  gl.useProgram(program)
-
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
-  // Match the canvas's premultiplied alpha so translucent whiskers blend into the chest.
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  const context = portrait(canvas, image, vertex, fragment)
+  if (!context) return null
+  const { gl, program } = context
   const turn = gl.getUniformLocation(program, 'turn')
   const roll = gl.getUniformLocation(program, 'roll')
   const gaze = gl.getUniformLocation(program, 'gaze')

@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "./layouts";
+@source "./assets/js";
 @source "./static/js";
 @plugin "@tailwindcss/typography";
 
