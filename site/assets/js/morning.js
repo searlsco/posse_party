@@ -105,22 +105,26 @@ void main() {
 }`
 
 export function morning (canvas, image) {
-  const context = portrait(canvas, image, vertex, fragment)
+  // The eyes and mesh use source pixels. Upload the entire portrait even when
+  // the browser has a smaller, display-sized copy of the inline image.
+  const source = document.createElement('canvas')
+  source.width = image.naturalWidth
+  source.height = image.naturalHeight
+  source.getContext('2d').drawImage(image, 0, 0, source.width, source.height)
+
+  // Only the drawing buffer follows the display scale. Size it before WebGL
+  // starts so switching between the still and the canvas never resizes it.
+  const width = Math.min(source.width, Math.round(image.getBoundingClientRect().width * window.devicePixelRatio))
+  canvas.height = Math.round(width * canvas.height / canvas.width)
+  canvas.width = width
+  const context = portrait(canvas, source, vertex, fragment)
   if (!context) return null
   const { gl, program } = context
-  const aspect = canvas.height / canvas.width
   gl.enable(gl.DEPTH_TEST)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   gl.generateMipmap(gl.TEXTURE_2D)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
-
-  // Filter the fur at display resolution so fine hairs don't shimmer as he moves.
-  function fit () {
-    const width = Math.min(image.naturalWidth, Math.round(image.getBoundingClientRect().width * window.devicePixelRatio))
-    if (canvas.width === width) return
-    canvas.width = width
-    canvas.height = Math.round(width * aspect)
-    gl.viewport(0, 0, canvas.width, canvas.height)
-  }
 
   const uniform = name => gl.getUniformLocation(program, name)
   const turn = uniform('turn')
@@ -134,7 +138,6 @@ export function morning (canvas, image) {
   const flop = uniform('flop')
 
   return (pose, strength) => {
-    if (canvas.hidden) fit()
     gl.uniform3f(turn, pose.yaw || 0, pose.pitch || 0, pose.roll || 0)
     gl.uniform2f(gaze, pose.x || 0, pose.y || 0)
     gl.uniform2f(ears, pose.left || 0, pose.right || 0)
