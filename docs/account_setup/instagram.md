@@ -71,9 +71,11 @@ This should take you to the **API setup with Instagram login** tab of the **Cust
 
 2. Select **Instagram Tester**.
 
+![Select Instagram Tester role](../images/instagram-9.png)
+
 3. Enter your Instagram username and click **Add**.
 
-![Instagram Tester role selected with the username entered](../images/instagram-10.png)
+![Add Instagram tester username](../images/instagram-10.png)
 
 4. The account should show as **Pending** until you accept the invite in Instagram, as described in the next section
 

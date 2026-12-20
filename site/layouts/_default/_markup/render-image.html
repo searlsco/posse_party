@@ -1,4 +1,0 @@
-{{ $image := .Page.FirstSection.Resources.Get (path.Join "images" (path.Base .Destination)) }}
-<a href="{{ $image.RelPermalink }}" data-screenshot class="cursor-zoom-in">
-  <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .PlainText }}" loading="lazy">
-</a>

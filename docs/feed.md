@@ -151,7 +151,7 @@ POSSE Party reads per-entry syndication settings from a namespaced Atom element.
 | `og_image` | string (URL) | Card image URL (supported on Bluesky). |
 | `og_title` | string | Card title override (Bluesky). Defaults to `title` if omitted. |
 | `og_description` | string | Card description override (Bluesky). Defaults to `summary` if omitted. |
-| `media` | `array<object>` | Photos and videos to attach. See [Media](#media) for which platforms attach what. Instagram requires media and YouTube requires exactly one video. When present, `media.poster_url` is used by platforms that support custom covers/thumbnails (such as Instagram Reels and YouTube). |
+| `media` | array<object> | Photos and videos to attach. See [Media](#media) for which platforms attach what. Instagram requires media and YouTube requires exactly one video. When present, `media.poster_url` is used by platforms that support custom covers/thumbnails (such as Instagram Reels and YouTube). |
 | `media_fallback` | string | What to do when a platform can't attach all of the post's `media`: `"link"` (default) attaches none of it, `"best_effort"` attaches whatever fits, and `"fail"` records a failure instead of publishing. See [Media](#media). |
 | `platform_overrides` | object | Map of platform tag → object of overrides for any properties in this table. Unknown tags are ignored. |
 | `channel` | string | Global destination channel. Supported values: `"feed"` (default) or `"story"` (Instagram only). |

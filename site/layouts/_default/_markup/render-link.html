@@ -1,5 +1,0 @@
-{{- $url := .Destination -}}
-{{- if strings.HasSuffix (urls.Parse $url).Path ".md" -}}
-  {{- $url = ref .Page $url -}}
-{{- end -}}
-<a href="{{ $url }}" {{ with .Title }}title="{{ . }}"{{ end }}>{{ .Text }}</a>{{- /* Keep adjacent punctuation flush. */ -}}
