@@ -1,9 +1,10 @@
+{{/* Keep the active switch at the same percentage of the cropped image and its link container. */}}
 <div class="relative">
-  <img class="my-4 w-full rounded-lg" src="/img/forbidden-button.webp" width="960" height="664" loading="lazy" alt="A button mounted on a post on a Japanese train platform.">
+  <img class="my-4 w-full rounded-lg {{ if .off }}object-[17.6%_55%]{{ else }}object-[17.6%_62%]{{ end }}" src="/img/forbidden-button.webp" width="960" height="664" loading="lazy" alt="A button mounted on a post on a Japanese train platform.">
   {{ if .off }}
     <a href="/#button" aria-label="Turn JavaScript on" class="absolute top-[55%] left-[17.6%] grid size-11 -translate-1/2 place-items-center"><span class="rounded-sm bg-green-200 px-1 text-xs font-bold">ON</span></a>
   {{ else }}
     {{ if .station }}{{ partial "station.html" }}{{ end }}
-    <a href="/off/#button" aria-label="Turn JavaScript off" class="absolute top-[62%] left-[17.6%] size-11 -translate-1/2 rounded-full hover:ring-2 hover:ring-white/70"></a>
+    <a href="/off/#button" aria-label="Turn JavaScript off" class="absolute top-[62%] left-[17.6%] size-11 -translate-1/2"></a>
   {{ end }}
 </div>
