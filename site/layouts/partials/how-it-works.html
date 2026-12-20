@@ -1,11 +1,11 @@
 <section id="how-it-works" class="mx-auto max-w-6xl px-5 py-14 sm:px-9 lg:py-22">
   <h2 class="text-center text-5xl font-extrabold tracking-[-0.041em] text-balance sm:text-7xl">Your site. Their feeds.</h2>
-  <p class="mx-auto mt-5 max-w-2xl text-center text-lg text-pretty">
+  <p class="mx-auto mt-5 max-w-2xl text-center text-lg text-balance">
     Connect your blog’s RSS or Atom feed and pick the accounts you want to post to. Here’s how one photo makes the rounds.
   </p>
 
-  <div class="mt-10 grid items-start gap-10 md:grid-cols-2 md:pt-[min(18vw,12rem)] lg:gap-20">
-    <div class="space-y-8 text-lg leading-relaxed text-pretty text-ink/85 [&_a]:text-accent [&_a]:underline [&_h3]:mb-2 [&_h3]:text-2xl [&_h3]:leading-tight [&_h3]:font-semibold [&_h3]:tracking-tight [&_h3]:text-ink lg:[&_h3]:text-3xl">
+  <div class="grid items-start gap-x-10 [--peek-height:min(38%_-_0.5rem,11rem)] md:grid-cols-2 lg:gap-x-20">
+    <div class="mt-10 space-y-8 text-lg leading-relaxed text-pretty text-ink/85 md:mt-(--peek-height) [&_a]:text-accent [&_a]:underline [&_h3]:mb-2 [&_h3]:text-2xl [&_h3]:leading-tight [&_h3]:font-semibold [&_h3]:tracking-tight [&_h3]:text-ink lg:[&_h3]:text-3xl">
       <div>
         <h3>You publish on your own site.</h3>
         <p>Write a post, share a photo, or upload a video. The original lives at your own URL. You can still send a friend that link ten years from now.</p>
@@ -20,7 +20,7 @@
       </div>
     </div>
 
-    <fieldset class="group relative min-w-0 max-md:mt-[min(36vw,12rem)]">
+    <fieldset class="group relative mt-(--peek-height) min-w-0">
       <legend class="sr-only">Preview different ways to share the same post</legend>
       {{ partial "peek.html" }}
       <div class="@container relative rounded-2xl border border-ink/25 bg-white px-5 pt-10 pb-5 shadow-lg shadow-ink/10 sm:px-7 sm:pb-7">
