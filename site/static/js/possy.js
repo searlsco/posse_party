@@ -176,11 +176,11 @@ function reachOverCard (possy) {
   paws[0].animate(grip, { duration: 350 })
   paws[1].animate(grip, { duration: 350, delay: 240, fill: 'backwards' })
 
-  head.animate([
+  possy.querySelector('[data-body]').animate([
     { transform: 'translateY(100%) rotate(12deg)' },
     { transform: 'translateY(24%) rotate(10deg)', offset: 0.31 },
     { transform: 'translateY(27%) rotate(9deg)', offset: 0.51 },
-    { transform: 'translateY(-5%) rotate(-5deg)', offset: 0.8 },
+    { transform: 'translateY(-2%) rotate(-2deg)', offset: 0.8 },
     { transform: 'none' }
   ], { duration: 1600, delay: 320, fill: 'backwards', easing: 'ease-in-out' })
 
