@@ -57,5 +57,6 @@
     {{ partial "get-started.html" }}
     <p class="mt-6 text-base leading-relaxed">You cover hosting. The software is <a href="{{ site.Params.repo }}#license" class="underline">free for non-commercial use</a>.<br>{{ partial "commercial.html" }}</p>
   </section>
-  <script type="module" src="/js/possy.js"></script>
+  {{ $possy := resources.Get "js/possy.js" | js.Build (dict "minify" true) | fingerprint }}
+  <script type="module" src="{{ $possy.RelPermalink }}"></script>
 {{ end }}
