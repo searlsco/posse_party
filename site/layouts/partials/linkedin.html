@@ -10,8 +10,8 @@
     </div>
   </header>
   <div tabindex="0" role="region" aria-label="Possy’s LinkedIn post"
-    class="flex min-h-0 flex-1 flex-col overflow-y-auto leading-snug focus-visible:outline-accent [&>img]:my-0 [&>img]:min-h-0 [&>img]:flex-1 [&>img]:object-cover [&>img]:object-[50%_65%]
-      has-[details[open]]:block has-[details[open]]:mask-b-from-[calc(100%-4.5rem)] has-[details[open]]:pb-12 has-[details[open]]:[&>img]:mt-4">
+    class="flex min-h-0 flex-1 flex-col overflow-y-auto leading-snug focus-visible:outline-accent [&>div]:min-h-0 [&>div]:flex-1 [&>div>img]:my-0 [&>div>img]:h-full [&>div>img]:object-cover [&>div>img]:object-[50%_65%]
+      has-[details[open]]:block has-[details[open]]:mask-b-from-[calc(100%-4.5rem)] has-[details[open]]:pb-12 has-[details[open]]:[&>div]:mt-4">
     <p>I missed 11 trains in Japan. 🇯🇵</p>
     <p class="mt-3 text-pretty">Here’s what a pink OFF button taught me about B2B&nbsp;sales.&nbsp;👇</p>
     <details class="group/post">
@@ -19,7 +19,23 @@
         <span class="group-open/post:hidden">Show more</span><span class="hidden group-open/post:inline">Show less</span>
       </summary>
       <div class="space-y-4 text-pretty">{{ (resources.Get "linkedin.md").Content | markdownify }}</div>
+      {{ if not . }}
+        <form data-comment hidden class="my-5 text-sm">
+          <label class="flex items-center gap-2">
+            <input aria-label="Add a comment" autocomplete="off" placeholder="Add a comment…" class="min-w-0 flex-1 rounded-full border p-3" required>
+            <button class="rounded-full bg-[#0a66c2] px-4 py-3 font-bold text-white">Post</button>
+          </label>
+          <p class="mt-2 text-xs text-gray-600">Only you and Possy can see this.</p>
+        </form>
+        <aside data-message hidden aria-live="polite" class="my-4 space-y-3 rounded-xl border border-gray-300 p-4 text-sm shadow-md">
+          <strong>Messaging · Possy’s wife</strong>
+          <p>Hi &#123;&#123;first_name&#125;&#125;! So excited to connect with another like-minded leader in the &#123;&#123;industry&#125;&#125; space!</p>
+          <p>Here’s the resource you requested.</p>
+          <a download class="block font-bold text-[#0a66c2] underline" href="/off.pdf">OFF™ · Executive Reflection Workbook ↓<br>PDF · 47 pages</a>
+          <p>Please stop encouraging him.</p>
+        </aside>
+      {{ end }}
     </details>
-    {{ partial "forbidden-button.html" }}
+    {{ partial "forbidden-button.html" (dict "off" .) }}
   </div>
 </article>

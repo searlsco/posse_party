@@ -1,0 +1,17 @@
+<dialog aria-labelledby="certificate-title" class="m-auto w-[26rem] max-w-[94vw] rounded-xl bg-amber-50 p-3 text-center text-slate-800 shadow-xl backdrop:bg-slate-950/60 print:absolute print:inset-0 print:shadow-none">
+  <div class="border-4 border-double border-slate-700 p-5 font-serif">
+    <p class="font-sans text-xs font-bold tracking-widest">POSSE PARTY RAILWAY</p>
+    <h2 id="certificate-title" class="mt-5 text-3xl font-bold tracking-widest" lang="ja">遅延証明書</h2>
+    <p class="text-sm">Certificate of Delay</p>
+    <p class="my-5 text-lg">We hereby certify that the bearer of this document was delayed by<br><strong class="text-3xl"><span data-delay></span> minutes.</strong></p>
+    <p class="italic">All trains operated on schedule.</p>
+    <div class="mt-6 flex items-center justify-between text-left text-sm">
+      <div><time lang="ja"></time><br>Forbidden Button Station</div>
+      <span lang="ja" class="grid size-14 -rotate-12 place-content-center rounded-full border-[3px] border-double border-red-700 font-bold text-red-700">駅長<br>之印</span>
+    </div>
+  </div>
+  <form method="dialog" class="mt-3 flex justify-center gap-6 print:hidden">
+    <button type="button" class="rounded-full bg-ink px-5 py-2 font-semibold text-white">Print / Save</button>
+    <button>Close</button>
+  </form>
+</dialog>

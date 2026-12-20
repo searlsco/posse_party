@@ -3,6 +3,7 @@ title = 'POSSE Party'
 disableKinds = ['taxonomy', 'term']
 
 [outputs]
+  home = ["html", "rss", "off"]
   section = ['html']
 
 [params]
@@ -48,3 +49,12 @@ disableKinds = ['taxonomy', 'term']
 
 [security.exec]
   allow = ['^tailwindcss$', '^go$', '^git$', '^node$']
+
+[outputFormats.Off]
+  mediaType = 'text/html'
+  path = 'off'
+  isHTML = true
+  permalinkable = true
+
+[minify.tdewolff.html]
+  keepComments = true

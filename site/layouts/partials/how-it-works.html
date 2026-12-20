@@ -38,28 +38,31 @@
           {{ $body := "I have never wanted to press a button more than I want to press this button" }}
           <div class="invisible group-has-[[value=RSS]:checked]:visible">
             <p class="text-sm font-medium text-accent">justin.searls.co · May 26, 2025</p>
-            <h3 class="mt-1 font-serif text-3xl font-bold tracking-tight">{{ $title }}</h3>
-            {{ partial "forbidden-button.html" }}
+            <h3 id="button" class="mt-1 font-serif text-3xl font-bold tracking-tight">{{ $title }}</h3>
+            {{ partial "forbidden-button.html" (dict "off" . "station" true) }}
             <p class="font-serif text-lg">{{ $body }}</p>
           </div>
           <div class="invisible group-has-[[value=Bluesky]:checked]:visible">
             <p class="font-semibold">Justin Searls <span class="font-normal text-gray-600">@searls</span></p>
             <p class="mt-3 text-lg">{{ $body }}</p>
-            <div class="mt-4 overflow-hidden rounded-xl border border-gray-200 [&_img]:my-0 [&_img]:aspect-[2/1] [&_img]:rounded-none [&_img]:object-cover">
-              {{ partial "forbidden-button.html" }}
+            <div class="mt-4 overflow-hidden rounded-xl border border-gray-200 [&_img]:my-0 [&_img]:aspect-[2/1] [&_a]:top-[67%] [&_img]:rounded-none [&_img]:object-cover">
+              {{ partial "forbidden-button.html" (dict "off" .) }}
               <p class="px-4 pt-3 font-semibold">{{ $title }}</p>
               <p class="px-4 pb-3 text-sm text-gray-600">justin.searls.co</p>
             </div>
           </div>
           <div class="invisible group-has-[[value=Instagram]:checked]:visible">
             <p class="font-semibold">searls</p>
-            {{ partial "forbidden-button.html" }}
+            {{ partial "forbidden-button.html" (dict "off" .) }}
             <p><strong>searls</strong> {{ $title }}</p>
           </div>
-          {{ partial "linkedin.html" }}
+          {{ partial "linkedin.html" . }}
         </div>
       </div>
       {{ $original := "https://justin.searls.co/shots/2025-05-26-12h49m52s/" }}
+      {{ if . }}
+        <p class="mt-4 text-center font-serif">JavaScript has been disabled. Unfortunately, the website still works. <a class="underline" href="/#button">Turn it back ON</a></p>
+      {{ end }}
       <p class="mt-5 text-center text-sm text-balance text-ink/75 [&_a]:text-accent [&_a]:underline">
         <span class="group-has-[[value=LinkedIn]:checked]:hidden">Try the tabs to see <a href="{{ $original }}">Justin’s post</a> in each feed.</span>
         <span class="hidden group-has-[[value=LinkedIn]:checked]:inline"><a href="{{ $original }}">Justin’s post</a> was {{ countwords $body }} words. Possy asked AI to tighten it up.</span>

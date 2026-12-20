@@ -1,4 +1,11 @@
-<a href="/" class="inline-flex shrink-0 items-center gap-2 text-[1.35rem] font-black tracking-[-0.045em] max-[360px]:text-lg sm:text-[1.7rem]">
-  <img src="/img/horn.svg" alt="" width="40" height="40" class="size-8 sm:size-10">
-  <span>POSSE Party</span>
-</a>
+<div class="inline-flex shrink-0 items-center gap-2 text-[1.35rem] font-black tracking-[-0.045em] max-[360px]:gap-1 max-[360px]:text-lg sm:text-[1.7rem]">
+  {{ if . }}
+    <button data-horn aria-label="Blow the party horn" class="relative size-8 sm:size-10">
+      {{ readFile "static/img/horn.svg" | safeHTML }}
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 40 40" fill="none" stroke="#ed342a" stroke-width="4" stroke-linecap="round"></svg>
+    </button>
+  {{ else }}
+    <img src="/img/horn.svg" alt="" width="40" height="40" class="size-8 sm:size-10">
+  {{ end }}
+  <a href="/">POSSE Party</a>
+</div>

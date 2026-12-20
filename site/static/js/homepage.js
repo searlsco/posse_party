@@ -21,3 +21,19 @@ for (const choice of choices) {
     }
   })
 }
+
+const comment = document.querySelector('[data-comment]')
+const message = document.querySelector('[data-message]')
+comment.hidden = false
+comment.addEventListener('submit', event => {
+  event.preventDefault()
+  const input = comment.querySelector('input')
+  if (input.value.trim().toUpperCase() !== 'OFF') {
+    comment.querySelector('p').textContent = 'Great insight! Unfortunately my wife only responds to “OFF”.'
+    return
+  }
+  comment.hidden = true
+  message.hidden = false
+  message.querySelector('a').focus({ preventScroll: true })
+  message.scrollIntoView({ block: 'nearest' })
+})

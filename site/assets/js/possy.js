@@ -1,4 +1,5 @@
 import { idle } from './idle.js'
+import './horn.js'
 import { watchReader } from './gaze.js'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')

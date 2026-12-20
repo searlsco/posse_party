@@ -1,14 +1,20 @@
 <!DOCTYPE html>
+{{ $off := and .IsHome (hasSuffix .RelPermalink "/off/") }}
+{{ partial "webmaster.html" . }}
 <html lang="en" class="scroll-pt-6">
   <head>
     {{ partial "head.html" . }}
-    <script type="module" src="/js/clock.js"></script>
+    {{ if $off }}
+      <meta name="robots" content="noindex">
+    {{ else }}
+      <script type="module" src="/js/clock.js"></script>
+    {{ end }}
   </head>
-  <body class="bg-paper text-ink selection:bg-highlight selection:text-ink [&_a]:underline-offset-4 [&_button]:cursor-pointer">
+  <body class="bg-paper text-ink print:has-[dialog[open]]:[&>*:not(main)]:hidden print:has-[dialog[open]]:[&_main>*:not(dialog)]:hidden selection:bg-highlight selection:text-ink [&_a]:underline-offset-4 [&_button]:cursor-pointer">
     <a class="sr-only focus:not-sr-only focus:p-3" href="#main">Skip to content</a>
     <header class="bg-paper">
       <nav aria-label="Main" class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-9 sm:py-5 lg:px-14">
-        {{ partial "brand.html" }}
+        {{ partial "brand.html" (and .IsHome (not $off)) }}
         <div class="flex items-center gap-4 text-sm font-semibold sm:gap-8 sm:text-base lg:gap-10 [&_a:hover]:text-accent">
           <a class="hidden sm:block" href="/#how-it-works">How it works</a>
           <a class="hidden md:block" href="/#demo">Demo</a>
@@ -24,7 +30,7 @@
     </main>
     <footer class="border-t border-ink/10 bg-surface">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-9 sm:px-9 lg:px-14">
-        {{ partial "brand.html" }}
+        {{ partial "brand.html" (and .IsHome (not $off)) }}
         <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium [&_a:hover]:underline">
           <a href="/#how-it-works">How it works</a>
           <a href="/#demo">Demo</a>

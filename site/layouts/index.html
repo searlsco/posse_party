@@ -4,7 +4,7 @@
       <h1 class="text-[clamp(2rem,10.1vw,3.6rem)] leading-[1.01] font-extrabold tracking-[-0.041em] text-balance md:text-[5.25vw] xl:text-[4.35rem]">
         You only opened Instagram to post a photo.
       </h1>
-      <p class="mt-3 text-[clamp(1.25rem,6vw,2rem)] leading-tight font-bold tracking-[-0.04em] text-accent md:mt-5 md:text-[2.72vw] xl:text-[2.15rem]">That was three hours ago.</p>
+      <p class="mt-3 text-[clamp(1.25rem,6vw,2rem)] leading-tight font-bold tracking-[-0.04em] text-accent md:mt-5 md:text-[2.72vw] xl:text-[2.15rem]">That was <span data-duration>three hours</span> ago.</p>
     </div>
     {{ partial "phone.html" }}
     <div class="max-md:pt-6 max-md:text-center md:pb-14 lg:pb-18">
@@ -32,7 +32,8 @@
     </div>
   </nav>
 
-  {{ partial "how-it-works.html" }}
+  {{ $off := hasSuffix .RelPermalink "/off/" }}
+  {{ partial "how-it-works.html" $off }}
 
   <section class="mx-auto grid max-w-7xl items-end gap-x-12 border-t border-ink/10 px-5 pt-14 sm:px-9 md:grid-cols-2 lg:px-14 lg:pt-20">
     <div class="pb-10 md:pb-20">
@@ -57,6 +58,10 @@
     {{ partial "get-started.html" }}
     <p class="mt-6 text-base leading-relaxed">You cover hosting. The software is <a href="{{ site.Params.repo }}#license" class="underline">free for non-commercial use</a>.<br>{{ partial "commercial.html" }}</p>
   </section>
-  {{ $possy := resources.Get "js/possy.js" | js.Build (dict "minify" true) | fingerprint }}
-  <script type="module" src="{{ $possy.RelPermalink }}"></script>
+  {{ if not $off }}
+    {{ partial "certificate.html" }}
+    <script src="/js/homepage.js" defer></script>
+    {{ $possy := resources.Get "js/possy.js" | js.Build (dict "minify" true) | fingerprint }}
+    <script type="module" src="{{ $possy.RelPermalink }}"></script>
+  {{ end }}
 {{ end }}
