@@ -1,0 +1,16 @@
+{{/* The phone and Possy share one texture. Only the phone moves. */}}
+<div class="@container relative flow-root mx-auto mt-4 w-[min(63vw,18rem)] self-end max-md:max-w-[max(11rem,27svh)] md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:w-full md:max-w-[34rem] md:translate-y-[6%]">
+  <time datetime="03:07" class="absolute inset-x-0 top-0 flex items-start justify-center text-[27cqw] leading-none font-semibold tracking-[-0.043em] text-ink/50 md:-top-[17%]">
+    3:07<span class="mt-[0.53em] ml-[0.16em] text-[0.26em] tracking-tight text-ink/65">AM</span>
+  </time>
+  <div class="relative max-md:mt-[17cqw]">
+    <img src="/img/possy-morning.webp" alt="An exhausted Possy nurses a coffee next to his phone." width="1254" height="1254" fetchpriority="high"
+      class="relative [clip-path:polygon(0_0,100%_0,100%_100%,32.7%_100%,32.7%_94%,30%_92.2%,14%_87.6%,12%_87.6%,4.3%_88.8%,0_88.8%)]">
+    <img data-phone src="/img/possy-morning.webp" alt="" width="1254" height="1254"
+      class="absolute inset-0 origin-[17%_93%] [clip-path:polygon(0_88.6%,4%_88.6%,11.8%_87.25%,14%_87.25%,30.5%_92%,32.9%_93.4%,32.9%_100%,0_100%)]">
+    <button data-notifications type="button" disabled aria-label="Pause phone notifications" title="Pause phone notifications"
+      class="absolute right-[92%] bottom-[15%] min-w-5 origin-bottom-right rounded-full bg-accent px-1.5 py-0.5 text-xs font-semibold text-white tabular-nums shadow-sm after:absolute after:-inset-3 disabled:cursor-default md:right-[84%] md:bottom-[14%] md:min-w-7 md:px-2.5 md:text-base">1</button>
+    <input data-clear-phone type="button" value="" disabled aria-label="Silence and clear phone notifications"
+      class="absolute top-[93%] left-0 h-[15%] min-h-11 w-1/3 -translate-y-1/2 cursor-pointer appearance-none rounded-lg bg-transparent focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-default">
+  </div>
+</div>

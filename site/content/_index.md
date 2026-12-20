@@ -1,6 +1,4 @@
 ---
-title: "You're invited to my POSSE party!"
-description: "Nice"
-og_image: "static/party-invite.jpg"
-body_class: "dark bg-slate-950  [&_*]:text-slate-50"
+title: "POSSE Party — Your site. Their feeds."
+description: "Publish on your own website and automatically crosspost to eight social networks. Stay in touch without living in the apps."
 ---

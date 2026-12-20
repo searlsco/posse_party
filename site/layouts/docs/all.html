@@ -1,0 +1,53 @@
+{{ define "main" }}
+<div class="mx-auto grid max-w-[91rem] items-start gap-8 px-5 py-7 sm:px-9 md:grid-cols-[13rem_minmax(0,1fr)] md:py-12 lg:gap-12 xl:grid-cols-[14rem_minmax(0,1fr)_15rem]">
+  <aside class="md:sticky md:top-6 md:max-h-[calc(100dvh-3rem)] md:overflow-auto">
+    <details class="rounded-xl border-2 p-4 md:hidden">
+      <summary class="cursor-pointer font-bold">Browse all guides</summary>
+      <div class="mt-5">{{ partial "guide-nav.html" . }}</div>
+    </details>
+    <div class="hidden md:block">{{ partial "guide-nav.html" . }}</div>
+  </aside>
+
+  <div class="mx-auto w-full min-w-0 max-w-3xl">
+    <details class="mb-6 text-sm xl:hidden [&_a:hover]:underline [&_li]:my-3 [&_ul_ul]:pl-3">
+      <summary class="cursor-pointer font-bold text-accent">On this page</summary>
+      {{ replace .TableOfContents "TableOfContents" "MobileTableOfContents" | safeHTML }}
+    </details>
+    <article class="prose prose-neutral max-w-none text-[1.075rem] [overflow-wrap:anywhere]
+      prose-headings:text-ink prose-headings:tracking-tight prose-h1:mb-6 prose-h1:font-extrabold prose-h1:text-4xl prose-h1:tracking-[-0.04em] sm:prose-h1:text-5xl lg:prose-h1:text-6xl
+      prose-h2:mt-8 prose-h2:mb-5 prose-h2:border-t prose-h2:border-ink/25 prose-h2:pt-7 prose-h3:leading-tight
+      prose-a:text-accent hover:prose-a:no-underline prose-li:marker:font-bold prose-li:marker:text-accent
+      prose-code:rounded prose-code:bg-surface/60 prose-code:px-1 prose-code:font-medium prose-code:before:content-none prose-code:after:content-none
+      prose-pre:rounded-xl prose-pre:text-sm prose-pre:[&_code]:bg-transparent prose-pre:[&_code]:p-0
+      prose-table:text-base prose-th:px-2 prose-td:px-2 prose-tr:even:bg-surface
+      [&_img]:mx-auto [&_img]:max-h-[75vh] [&_img]:w-auto [&_img]:rounded-lg [&_img]:shadow-md">
+      {{ .Content }}
+    </article>
+    <div class="mt-12 flex flex-wrap justify-between gap-4 border-t-2 pt-6 font-bold [&_a:hover]:underline">
+      {{ if eq .File.BaseFileName "deploy" }}
+        <a href="/docs/#2-add-your-feed">Next → Add your feed</a>
+      {{ else if eq .File.BaseFileName "meta" }}
+        <a href="/docs/#3-connect-an-account">Next → Connect an account</a>
+      {{ else if strings.HasPrefix .File.Path "docs/account_setup/" }}
+        <a href="/docs/#4-publish-something">Next → Publish something</a>
+      {{ else if .IsSection }}
+        <a href="/docs/deploy/">Start with Docker →</a>
+      {{ else }}
+        <a href="/docs/">← Your first crosspost</a>
+      {{ end }}
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </div>
+
+  <aside class="sticky top-6 hidden max-h-[calc(100dvh-3rem)] overflow-auto border-l border-ink/25 pl-5 text-sm xl:block [&_a:hover]:underline [&_li]:my-3 [&_ul_ul]:pl-3">
+    <h2 class="text-xs font-bold tracking-widest text-accent uppercase">On this page</h2>
+    {{ .TableOfContents }}
+  </aside>
+</div>
+{{ if strings.HasPrefix .File.Path "docs/account_setup/" }}
+  <dialog id="screenshot" aria-label="Enlarged screenshot" class="m-auto max-h-none max-w-none bg-transparent backdrop:bg-black/85">
+    <button type="button" aria-label="Close screenshot" class="block cursor-zoom-out! [&_img]:max-h-[95dvh] [&_img]:max-w-[98vw] [&_img]:object-contain"></button>
+  </dialog>
+{{ end }}
+<script src="/js/guides.js" defer></script>
+{{ end }}

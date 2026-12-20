@@ -1,0 +1,63 @@
+<section id="how-it-works" class="mx-auto max-w-6xl px-5 py-14 sm:px-9 lg:py-22">
+  <h2 class="text-center text-5xl font-extrabold tracking-[-0.041em] text-balance sm:text-7xl">Your site. Their feeds.</h2>
+  <p class="mx-auto mt-5 max-w-2xl text-center text-lg text-pretty">
+    Connect your blog’s RSS or Atom feed and pick the accounts you want to post to. Here’s how one photo makes the rounds.
+  </p>
+
+  <div class="mt-10 grid items-center gap-10 md:grid-cols-2 lg:gap-20">
+    <div class="space-y-8 text-lg leading-relaxed text-pretty text-ink/85 [&_a]:text-accent [&_a]:underline [&_h3]:mb-2 [&_h3]:text-2xl [&_h3]:leading-tight [&_h3]:font-semibold [&_h3]:tracking-tight [&_h3]:text-ink lg:[&_h3]:text-3xl">
+      <div>
+        <h3>You publish on your own site.</h3>
+        <p>Write a post, share a photo, or upload a video. The original lives at your own URL. You can still send a friend that link ten years from now.</p>
+      </div>
+      <div>
+        <h3>POSSE Party crossposts for you.</h3>
+        <p>It checks your feed for new posts and <a href="/docs/format-string/">formats each one</a> for the apps you chose. Send the photo to Instagram and a link to Bluesky without opening either app. You can <a href="/docs/feed/">change the rules for a single post</a>, too.</p>
+      </div>
+      <div>
+        <h3>RSS subscribers get the full post.</h3>
+        <p>Put the whole thing in your feed and RSS is the best way to follow you. Your readers get every post, in order, without an algorithm picking what they see. You can even <a href="https://justin.searls.co/subscribe/#3-rssatom-feeds">offer feeds by topic</a>.</p>
+      </div>
+    </div>
+
+    <fieldset class="group relative mt-32 min-w-0 min-[430px]:mt-44 md:mt-32 lg:mt-40">
+      <legend class="sr-only">Preview different ways to share the same post</legend>
+      {{ partial "peek.html" }}
+      <div class="relative rounded-2xl border border-ink/25 bg-white px-5 pt-10 pb-5 shadow-lg shadow-ink/10 sm:px-7 sm:pb-7">
+        <div class="mx-auto mb-5 flex w-fit gap-1 rounded-xl bg-surface p-1">
+          {{ range slice "RSS" "Bluesky" "Instagram" }}
+            <label class="cursor-pointer rounded-lg px-2 py-2 text-sm font-medium hover:text-accent has-checked:bg-white has-checked:text-accent has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-accent lg:px-4 lg:text-base">
+              <input class="sr-only" type="radio" name="preview" value="{{ . }}" {{ if eq . "RSS" }}checked{{ end }}>
+              {{ . }}
+            </label>
+          {{ end }}
+        </div>
+        <div class="grid [&>div]:col-start-1 [&>div]:row-start-1">
+          {{ $title := "Forbidden Button" }}
+          {{ $body := "I have never wanted to press a button more than I want to press this button" }}
+          <div class="invisible group-has-[[value=RSS]:checked]:visible">
+            <p class="text-sm font-medium text-accent">justin.searls.co · May 26, 2025</p>
+            <h3 class="mt-1 font-serif text-3xl font-bold tracking-tight">{{ $title }}</h3>
+            {{ partial "forbidden-button.html" }}
+            <p class="font-serif text-lg">{{ $body }}</p>
+          </div>
+          <div class="invisible group-has-[[value=Bluesky]:checked]:visible">
+            <p class="font-semibold">Justin Searls <span class="font-normal text-gray-600">@searls</span></p>
+            <p class="mt-3 text-lg">{{ $body }}</p>
+            <div class="mt-4 overflow-hidden rounded-xl border border-gray-200 [&_img]:my-0 [&_img]:aspect-[2/1] [&_img]:rounded-none [&_img]:object-cover">
+              {{ partial "forbidden-button.html" }}
+              <p class="px-4 pt-3 font-semibold">{{ $title }}</p>
+              <p class="px-4 pb-3 text-sm text-gray-600">justin.searls.co</p>
+            </div>
+          </div>
+          <div class="invisible group-has-[[value=Instagram]:checked]:visible">
+            <p class="font-semibold">searls</p>
+            {{ partial "forbidden-button.html" }}
+            <p><strong>searls</strong> {{ $title }}</p>
+          </div>
+        </div>
+      </div>
+      <p class="mt-5 text-center text-sm text-ink/75">Try the tabs to see <a href="https://justin.searls.co/shots/2025-05-26-12h49m52s/" class="text-accent underline">Justin’s post</a> in each feed.</p>
+    </fieldset>
+  </div>
+</section>

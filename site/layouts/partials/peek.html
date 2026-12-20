@@ -1,0 +1,15 @@
+{{/* The upper four fifths end at the card edge. Keep the dangling claws inside the moving layer for Safari. */}}
+<div data-peek aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 z-10 aspect-[4/5] w-[43%] max-w-52 -translate-x-1/2 -translate-y-4/5
+  group-has-[[value=RSS]:checked]:-translate-x-full group-has-[[value=Instagram]:checked]:translate-x-0
+  motion-safe:will-change-transform motion-safe:transition-transform motion-safe:duration-500">
+  <div class="h-4/5 overflow-hidden px-[7%] pt-[6%]">
+    <div data-head class="relative origin-[50%_80%] translate-y-[19%] -rotate-6">
+      <img src="/img/possy-head.webp" width="512" height="560" alt="">
+      <canvas hidden width="576" height="624" class="absolute -top-[5.714%] -left-[6.25%] w-[112.5%] max-w-none"></canvas>
+    </div>
+  </div>
+  <div class="absolute inset-x-0 top-4/5 flex -translate-y-[45%] justify-between drop-shadow-md [&_img]:w-[35%]">
+    <img data-paw src="/img/possy-grip.webp" width="220" height="145" alt="">
+    <img data-paw class="-scale-x-100" src="/img/possy-grip.webp" width="220" height="145" alt="">
+  </div>
+</div>

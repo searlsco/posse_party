@@ -1,5 +1,5 @@
 class DocsController < ApplicationController
-  BASE_URL = "https://github.com/searlsco/posse_party/blob/main/docs/"
+  BASE_URL = "https://posseparty.com/docs/"
   DOC_PATHS = {
     "mastodon-account-setup" => "account_setup/mastodon",
     "bsky-account-setup" => "account_setup/bsky",
@@ -19,6 +19,6 @@ class DocsController < ApplicationController
 
   def show
     path = DOC_PATHS.fetch(params[:id], params[:id])
-    redirect_to "#{BASE_URL}#{path}.md", allow_other_host: true
+    redirect_to "#{BASE_URL}#{path}/", allow_other_host: true
   end
 end
