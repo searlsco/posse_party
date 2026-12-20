@@ -90,7 +90,7 @@ void main() {
 }`
 
 export function makeFace (canvas, image) {
-  const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false })
+  const gl = canvas.getContext('webgl2', { antialias: false })
   if (!gl) return null
 
   const program = gl.createProgram()
@@ -107,6 +107,8 @@ export function makeFace (canvas, image) {
   gl.useProgram(program)
 
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+  // Match the canvas's premultiplied alpha so translucent whiskers blend into the chest.
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
   const turn = gl.getUniformLocation(program, 'turn')
