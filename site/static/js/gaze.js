@@ -1,12 +1,12 @@
 import { makeFace } from './face.js'
 
-export function watchReader(peek) {
+export function watchReader (peek) {
   const head = peek.querySelector('[data-head]')
   const image = head.querySelector('img')
   const canvas = head.querySelector('canvas')
   let render
 
-  function showPortrait() {
+  function showPortrait () {
     image.classList.remove('invisible')
     canvas.hidden = true
   }
@@ -19,22 +19,26 @@ export function watchReader(peek) {
 
   return () => {
     let frame, pointer
-    let x = -.75, y = 0, yaw = 0, pitch = 0
-    let glanceX = x, glanceY = y
+    let x = -0.75
+    let y = 0
+    let yaw = 0
+    let pitch = 0
+    let glanceX = x
+    let glanceY = y
     let last = performance.now()
     let blinkAt = last + 2200
     let glanceAt = last + 1750
 
-    function aim(event) {
+    function aim (event) {
       pointer = event
     }
-    function lookAway() {
+    function lookAway () {
       pointer = null
     }
 
-    function draw(now) {
+    function draw (now) {
       if (render === null) return
-      frame = requestAnimationFrame(draw)
+      frame = window.requestAnimationFrame(draw)
       const dt = Math.min(now - last, 80)
       if (dt < (pointer ? 15 : 30)) return
       last = now
@@ -59,8 +63,8 @@ export function watchReader(peek) {
       } else if (now >= glanceAt) {
         // Check the post below the paws, then glance back at the reader.
         pointer = null
-        glanceX = Math.random() * 1.9 - .95
-        glanceY = Math.random() > .4 ? .95 : -.35
+        glanceX = Math.random() * 1.9 - 0.95
+        glanceY = Math.random() > 0.4 ? 0.95 : -0.35
         glanceAt = now + 1050 + 2300 * Math.random()
       }
 
@@ -69,22 +73,22 @@ export function watchReader(peek) {
       const turn = 1 - Math.exp(-dt / 235)
       x += (glanceX - x) * dart
       y += (glanceY - y) * dart
-      yaw += (x * .235 - yaw) * turn
-      pitch += (y * .117 - pitch) * turn
+      yaw += (x * 0.235 - yaw) * turn
+      pitch += (y * 0.117 - pitch) * turn
 
       const age = now - blinkAt
       const closed = Math.max(0, Math.min(1, age / 95, (345 - age) / 205))
       if (age > 345) blinkAt = now + 2200 + Math.random() * 4200
-      render(yaw, pitch + .017 * Math.sin(now / 670), -.21 * yaw + .02 * Math.sin(now / 950), x, y, closed)
+      render(yaw, pitch + 0.017 * Math.sin(now / 670), -0.21 * yaw + 0.02 * Math.sin(now / 950), x, y, closed)
       if (canvas.hidden) {
         image.classList.add('invisible')
         canvas.hidden = false
       }
     }
 
-    function start() {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(draw)
+    function start () {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(draw)
     }
 
     start()
@@ -93,7 +97,7 @@ export function watchReader(peek) {
     document.addEventListener('pointerleave', lookAway)
     canvas.addEventListener('webglcontextrestored', start)
     return () => {
-      cancelAnimationFrame(frame)
+      window.cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', aim)
       window.removeEventListener('pointerdown', aim)
       document.removeEventListener('pointerleave', lookAway)

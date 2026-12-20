@@ -89,7 +89,7 @@ void main() {
   color.rgb *= light;
 }`
 
-export function makeFace(canvas, image) {
+export function makeFace (canvas, image) {
   const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false })
   if (!gl) return null
 

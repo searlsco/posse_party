@@ -1,13 +1,13 @@
 import { watchReader } from './gaze.js'
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 // Run only the scenes currently on screen. Each one returns its own cleanup.
-function scene(element, play, margin = '0px') {
+function scene (element, play, margin = '0px') {
   let stop
   let visible = false
 
-  function update() {
+  function update () {
     if (visible && !document.hidden && !reducedMotion.matches) {
       stop ??= play(element)
     } else if (stop) {
@@ -16,7 +16,7 @@ function scene(element, play, margin = '0px') {
     }
   }
 
-  const observer = new IntersectionObserver(([entry]) => {
+  const observer = new window.IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     update()
   }, { rootMargin: margin })
@@ -25,12 +25,15 @@ function scene(element, play, margin = '0px') {
   document.addEventListener('visibilitychange', update)
 }
 
-function notifications(clear) {
+function notifications (clear) {
   const phone = document.querySelector('[data-phone]')
   const badge = document.querySelector('[data-notifications]')
   const opening = [1, 4, 13, 42]
-  let count = 0, step = 0
-  let timeout, awaySince, restartAt = 0
+  let count = 0
+  let step = 0
+  let timeout
+  let awaySince
+  let restartAt = 0
   let paused = false
   let muted = false
 
@@ -40,18 +43,18 @@ function notifications(clear) {
     clear.switch = true
   }
 
-  function vibrate(pattern) {
+  function vibrate (pattern) {
     if (!muted && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(pattern)
   }
 
-  function stop() {
+  function stop () {
     clearTimeout(timeout)
     phone.getAnimations().forEach(animation => animation.cancel())
     badge.getAnimations().forEach(animation => animation.cancel())
     vibrate(0)
   }
 
-  function tick(missed = 0) {
+  function tick (missed = 0) {
     const first = step < opening.length
     count = opening[step++] ?? Math.min(99999, count + missed + 1 + Math.floor(Math.random() ** 4 * 30))
     badge.hidden = false
@@ -69,14 +72,14 @@ function notifications(clear) {
     }
   }
 
-  function play(missed = 0) {
+  function play (missed = 0) {
     if (paused || count >= 99999) return
     const delay = restartAt - performance.now()
     if (delay > 0) timeout = setTimeout(tick, delay)
     else tick(missed)
   }
 
-  function setPaused(value) {
+  function setPaused (value) {
     paused = value
     badge.title = paused ? 'Resume phone notifications' : 'Pause phone notifications'
     badge.setAttribute('aria-label', badge.title)
@@ -113,7 +116,7 @@ function notifications(clear) {
 
 // A scroll impulse tugs the sleeping arm and tail. Each swings freely
 // around its own joint until friction brings it back to rest.
-function pendulum(limb, frequency, pull) {
+function pendulum (limb, frequency, pull) {
   const pose = limb.animate({ transform: ['rotate(-40deg)', 'rotate(40deg)'] }, 80)
   pose.pause()
   pose.currentTime = 40
@@ -125,40 +128,42 @@ function pendulum(limb, frequency, pull) {
     speed = Math.max(-5, Math.min(5, speed))
     angle += speed * dt
     pose.currentTime = 40 + 34 * Math.tanh(angle * 1.7)
-    return Math.abs(angle) + Math.abs(speed) > .005
+    return Math.abs(angle) + Math.abs(speed) > 0.005
   }
 }
 
-function nap(possy) {
-  const arm = pendulum(possy.querySelector('[data-leg]'), 7.5, .018)
-  const tail = pendulum(possy.querySelector('[data-tail]'), 5.7, -.013)
-  let frame, lastTime, lastY = scrollY
+function nap (possy) {
+  const arm = pendulum(possy.querySelector('[data-leg]'), 7.5, 0.018)
+  const tail = pendulum(possy.querySelector('[data-tail]'), 5.7, -0.013)
+  let frame
+  let lastTime
+  let lastY = window.scrollY
 
-  function swing(now) {
-    const pixels = scrollY - lastY
-    const dt = Math.max(0, Math.min(.04, (now - lastTime) / 1000))
-    lastY = scrollY
+  function swing (now) {
+    const pixels = window.scrollY - lastY
+    const dt = Math.max(0, Math.min(0.04, (now - lastTime) / 1000))
+    lastY = window.scrollY
     lastTime = now
     const armMoving = arm(pixels, dt)
     const tailMoving = tail(pixels, dt)
-    frame = armMoving || tailMoving ? requestAnimationFrame(swing) : null
+    frame = armMoving || tailMoving ? window.requestAnimationFrame(swing) : null
   }
 
-  function start() {
+  function start () {
     if (frame) return
     lastTime = performance.now()
-    frame = requestAnimationFrame(swing)
+    frame = window.requestAnimationFrame(swing)
   }
 
   window.addEventListener('scroll', start)
   return () => {
     window.removeEventListener('scroll', start)
-    cancelAnimationFrame(frame)
+    window.cancelAnimationFrame(frame)
     possy.getAnimations({ subtree: true }).forEach(animation => animation.cancel())
   }
 }
 
-function reachOverCard(possy) {
+function reachOverCard (possy) {
   possy.classList.remove('motion-safe:invisible')
   if (reducedMotion.matches) return
   const head = possy.querySelector('[data-head]')
@@ -196,11 +201,11 @@ function reachOverCard(possy) {
 const peek = document.querySelector('[data-peek]')
 if (!reducedMotion.matches) {
   peek.classList.add('motion-safe:invisible')
-  const arrival = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < .65) return
+  const arrival = new window.IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < 0.65) return
     arrival.disconnect()
     reachOverCard(peek)
-  }, { threshold: .65, rootMargin: '0px 0px -68px' })
+  }, { threshold: 0.65, rootMargin: '0px 0px -68px' })
   arrival.observe(peek)
 }
 
