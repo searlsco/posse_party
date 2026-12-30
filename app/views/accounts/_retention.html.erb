@@ -1,0 +1,45 @@
+<fieldset class="mt-6 space-y-3 text-sm text-primary">
+  <legend class="text-lg font-semibold">Automatic deletion</legend>
+  <div class="<%= checkbox_container_classes %>">
+    <%= f.check_box :auto_delete_crossposts, class: checkbox_classes %>
+    <%= f.label :auto_delete_crossposts, "Permanently delete old crossposts from #{platform.class::LABEL}" %>
+  </div>
+  <p>This includes existing crossposts published by POSSE Party. Deletion is permanent. Your original posts and local history are preserved.</p>
+  <% if platform.is_a?(Platforms::Threads) %>
+    <p>Use a business app token with <code>threads_delete</code>. Engagement checks also need <code>threads_manage_insights</code>.</p>
+  <% elsif platform.is_a?(Platforms::Mastodon) %>
+    <p>Checking private posts requires <code>read:statuses</code>. Favourites count as likes and boosts count as reposts.</p>
+  <% elsif platform.is_a?(Platforms::X) %>
+    <p>X may charge for engagement checks and deletions.</p>
+  <% end %>
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div>
+      <%= f.label :delete_after_days, "Delete after (days)", class: label_classes %>
+      <%= f.number_field :delete_after_days, min: 1, required: true, class: input_classes %>
+    </div>
+    <% if platform.respond_to?(:engagement) %>
+      <% {keep_if_likes: "Keep if likes ≥", keep_if_reposts: "Keep if reposts ≥"}.each do |field, label| %>
+        <div>
+          <%= f.label field, label, class: label_classes %>
+          <%= f.number_field field, min: 1, placeholder: "Ignore", class: input_classes %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+  <% if platform.respond_to?(:engagement) %>
+    <p>Reaching either threshold marks a crosspost as kept forever. Leave both blank to delete by age alone.</p>
+  <% else %>
+    <p>LinkedIn deletion uses age alone, regardless of engagement.</p>
+  <% end %>
+  <% if @expiring_crossposts %>
+    <details>
+      <summary class="cursor-pointer">Preview by age (<%= pluralize(@expiring_crossposts.count, "candidate") %>)</summary>
+      <p>Shows up to 10 of the oldest crossposts using the saved age of <%= pluralize(f.object.delete_after_days, "day") %>, before engagement checks.</p>
+      <ul>
+        <% @expiring_crossposts.limit(10).each do |crosspost| %>
+          <li><%= link_to "#{crosspost.published_at.to_date} · #{crosspost.content.presence&.truncate(70) || crosspost.remote_id}", crosspost_path(crosspost), class: "underline" %></li>
+        <% end %>
+      </ul>
+    </details>
+  <% end %>
+</fieldset>

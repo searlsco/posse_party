@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_22_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -22,13 +22,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_22_120000) do
     t.string "append_url_label"
     t.string "append_url_spacer"
     t.boolean "attach_link"
+    t.boolean "auto_delete_crossposts", default: false, null: false
     t.datetime "created_at", null: false
     t.jsonb "credentials", default: {}, null: false
     t.datetime "credentials_renewed_at"
     t.integer "crosspost_cooldown", default: 0, null: false
     t.integer "crosspost_min_age", default: 0, null: false
+    t.integer "delete_after_days", default: 28, null: false
     t.integer "disabled_feed_ids", default: [], null: false, array: true
     t.string "format_string"
+    t.integer "keep_if_likes", default: 5
+    t.integer "keep_if_reposts", default: 5
     t.string "label", null: false
     t.boolean "manually_create_crossposts", default: false, null: false
     t.boolean "manually_publish_crossposts", default: false, null: false
@@ -47,11 +51,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_22_120000) do
     t.text "content"
     t.datetime "created_at", null: false
     t.jsonb "failures", default: []
+    t.boolean "keep_forever", default: false, null: false
     t.datetime "last_attempted_at"
     t.jsonb "metadata", default: {}, null: false
     t.bigint "post_id", null: false
     t.datetime "published_at"
+    t.datetime "remote_deleted_at"
     t.string "remote_id"
+    t.datetime "retry_deletion_at"
     t.string "status", null: false
     t.datetime "updated_at", null: false
     t.string "url"

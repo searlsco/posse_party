@@ -87,6 +87,10 @@
     <% end %>
   <% end %>
 
+  <% if f.object.persisted? && (platform = f.object.platform).respond_to?(:delete_post) %>
+    <%= render "retention", f: f, platform: platform %>
+  <% end %>
+
   <div class="mt-8">
     <%= render "shared/button",
       text: (f.object.persisted? ? "Save Account" : "Create Account"),

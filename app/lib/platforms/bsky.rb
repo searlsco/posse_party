@@ -31,6 +31,7 @@ module Platforms
     EMBED_SUPPORTED = true
 
     def initialize
+      @opens_session = OpensSession.new
       @assembles_rich_text_facets = AssemblesRichTextFacets.new
       @syndicates_bsky_post = SyndicatesBskyPost.new
       @finishes_video_post = FinishesVideoPost.new
@@ -51,6 +52,24 @@ module Platforms
 
     def finish!(crosspost)
       @finishes_video_post.finish(crosspost)
+    end
+
+    def engagement(crosspost)
+      response = HTTParty.get("https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts", query: {uris: crosspost.remote_id})
+      post = response["posts"]&.first
+      Engagement.new(post["likeCount"], post["repostCount"]) if response.success? && post&.dig("uri") == crosspost.remote_id
+    end
+
+    def delete_post(crosspost)
+      session = @opens_session.open(crosspost.account)
+      rkey = crosspost.remote_id[%r{\Aat://#{Regexp.escape(session.did)}/app\.bsky\.feed\.post/([^/]+)\z}, 1]
+      return Outcome.failure("Post does not belong to this Bluesky account.") unless rkey
+
+      # bskyrb 0.5.3 passes the session instead of its PDS URL to delete_record_uri.
+      response = HTTParty.post("#{session.pds}/xrpc/com.atproto.repo.deleteRecord",
+        headers: {"Authorization" => "Bearer #{session.access_token}", "Content-Type" => "application/json"},
+        body: {repo: session.did, collection: "app.bsky.feed.post", rkey:}.to_json)
+      deletion_outcome(response.success? && response.parsed_response.is_a?(Hash) && response["error"].blank?)
     end
 
     def embed_html(crosspost)

@@ -23,7 +23,8 @@ class AccountsController < MembersController
   end
 
   def edit
-    @account = current_user.accounts.includes(:crossposts).find(params[:id])
+    @account = current_user.accounts.find(params[:id])
+    @expiring_crossposts = ExpiresCrossposts.new.candidates(@account)
   end
 
   def create

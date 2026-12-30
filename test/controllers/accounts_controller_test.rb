@@ -1,6 +1,40 @@
 require "test_helper"
 
 class AccountsControllerTest < ActionDispatch::IntegrationTest
+  def test_retention_is_opt_in_and_previews_old_crossposts
+    login_as(users(:user))
+    account = accounts(:user_x_account)
+    crosspost = posts(:user_post).crossposts.create!(account:, status: "published", remote_id: "123", published_at: Now.ago(30.days))
+
+    get edit_account_path(account)
+    assert_select "#account_auto_delete_crossposts:not([checked])"
+    assert_select "a[href=?]", crosspost_path(crosspost)
+
+    patch account_path(account), params: {account: {auto_delete_crossposts: "1", delete_after_days: "31", keep_if_likes: "", keep_if_reposts: "10"}}
+    assert_predicate account.reload, :auto_delete_crossposts?
+    assert_nil account.keep_if_likes
+    assert_equal 10, account.keep_if_reposts
+    follow_redirect!
+    assert_select "a[href=?]", crosspost_path(crosspost), count: 0
+  end
+
+  def test_retention_fields_follow_platform_support
+    login_as(users(:user))
+    get edit_account_path(accounts(:user_linkedin_account))
+    assert_select "#account_delete_after_days"
+    assert_select "#account_keep_if_likes", count: 0
+    get edit_account_path(accounts(:user_youtube_account))
+    assert_select "#account_auto_delete_crossposts", count: 0
+  end
+
+  def test_rejects_immediate_deletion
+    login_as(users(:user))
+    account = accounts(:user_x_account)
+    patch account_path(account), params: {account: {auto_delete_crossposts: "1", delete_after_days: "0"}}
+    assert_response :unprocessable_content
+    refute_predicate account.reload, :auto_delete_crossposts?
+  end
+
   def test_creating_account_seeds_skipped_crossposts_for_existing_posts
     user = users(:user)
     post = posts(:user_post)

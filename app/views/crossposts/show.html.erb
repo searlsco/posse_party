@@ -8,7 +8,7 @@
       { bg: "bg-danger", border: "border-danger", text: "text-danger", icon: "exclamation_circle" }
     when "wip"
       { bg: "bg-info", border: "border-info", text: "text-info", icon: "clock" }
-    when "skipped"
+    when "skipped", "deleted"
       { bg: "bg-warn", border: "border-warn", text: "text-warn", icon: "forward_fast" }
     when "ready"
       { bg: "bg-secondary", border: "border-secondary", text: "text-primary", icon: "clock" }
@@ -90,6 +90,12 @@
           <div class="flex justify-between">
             <span class="text-secondary">Published:</span>
             <span class="text-primary"><%= @crosspost.published_at.to_fs(:long) %></span>
+          </div>
+        <% end %>
+        <% if @crosspost.remote_deleted_at %>
+          <div class="flex justify-between">
+            <span class="text-secondary">Deleted remotely:</span>
+            <span class="text-primary"><%= @crosspost.remote_deleted_at.to_fs(:long) %></span>
           </div>
         <% end %>
         <div class="flex justify-between">
@@ -201,6 +207,12 @@
 
 <!-- Manage Crosspost Section -->
 <%= render "shared/manage_section", title: "Manage Crosspost" do %>
+  <% if @crosspost.published? && @crosspost.remote_id.present? && platform.respond_to?(:delete_post) %>
+    <%= button_to (@crosspost.keep_forever? ? "Allow automatic deletion" : "Keep forever"),
+        crosspost_path(@crosspost), method: :patch, params: {crosspost: {keep_forever: !@crosspost.keep_forever?}},
+        class: button_class_pack(:info) %>
+  <% end %>
+
   <%= link_to (@crosspost.published? ? "Re-publish crosspost" : "Trigger publish"),
       publish_crosspost_path(@crosspost),
       class: "#{button_class_pack(@crosspost.published? ? :danger : :info)} block text-center",

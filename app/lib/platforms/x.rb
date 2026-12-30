@@ -35,6 +35,22 @@ module Platforms
       @syndicates_x_post.syndicate!(crosspost, crosspost_config, crosspost_content.string)
     end
 
+    def self.client(account)
+      ::X::Client.new(**account.credentials.slice(*REQUIRED_CREDENTIALS).symbolize_keys)
+    end
+
+    def engagement(crosspost)
+      post = self.class.client(crosspost.account).get("tweets/#{crosspost.remote_id}?tweet.fields=public_metrics")["data"]
+      if post&.dig("id") == crosspost.remote_id
+        Engagement.new(post.dig("public_metrics", "like_count"), post.dig("public_metrics", "retweet_count"))
+      end
+    end
+
+    def delete_post(crosspost)
+      response = self.class.client(crosspost.account).delete("tweets/#{crosspost.remote_id}")
+      deletion_outcome(response.dig("data", "deleted") == true)
+    end
+
     def manual_compose_url(crosspost_content)
       "https://x.com/intent/tweet?text=#{CGI.escape(crosspost_content)}"
     end

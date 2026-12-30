@@ -17,6 +17,9 @@ production:
   kick_off_crossposts:
     class: "KickOffCrosspostsJob"
     schedule: every minute
+  expire_crossposts:
+    class: "ExpireCrosspostsJob"
+    schedule: every 15 minutes
   requeue_abandoned_wip_crossposts:
     class: "RequeueAbandonedWipCrosspostsJob"
     schedule: "*/10 * * * *"

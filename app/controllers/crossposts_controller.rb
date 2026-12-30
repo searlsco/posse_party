@@ -50,6 +50,12 @@ class CrosspostsController < MembersController
     end
   end
 
+  def update
+    crosspost = current_user.crossposts.find(params[:id])
+    crosspost.update!(params.expect(crosspost: [:keep_forever]))
+    redirect_to crosspost_path(crosspost)
+  end
+
   def destroy
     @crosspost = current_user.crossposts.find(params[:id])
     outcome = DeletesCrosspost.new.delete(@crosspost)

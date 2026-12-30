@@ -3,6 +3,7 @@ class PersistsAccount
 
   PERMITTED_PARAMS = [
     :label, :platform_tag, :active, :manually_create_crossposts, :credentials, :manually_publish_crossposts, :crosspost_cooldown, :crosspost_min_age,
+    :auto_delete_crossposts, :delete_after_days, :keep_if_likes, :keep_if_reposts,
     :format_string, :truncate, :append_url, :append_url_if_truncated, :append_url_spacer, :append_url_label, :attach_link, :og_image, :media_fallback,
     {disabled_feed_ids: []}
   ].freeze
@@ -48,7 +49,7 @@ class PersistsAccount
   end
 
   def normalize_for_update(user, account_params)
-    permitted = account_params.permit(*PERMITTED_PARAMS).to_h
+    permitted = account_params.permit(*PERMITTED_PARAMS).except(:platform_tag).to_h
     permitted[:disabled_feed_ids] = [] unless permitted.key?(:disabled_feed_ids)
     if permitted.key?(:disabled_feed_ids)
       permitted[:disabled_feed_ids] = filter_disabled_feed_ids(user, permitted[:disabled_feed_ids])

@@ -6,12 +6,7 @@ class Platforms::X
 
     def syndicate!(crosspost, crosspost_config, crosspost_content)
       # https://github.com/sferik/x-ruby
-      client = X::Client.new(
-        api_key: crosspost.account.credentials["api_key"],
-        api_key_secret: crosspost.account.credentials["api_key_secret"],
-        access_token: crosspost.account.credentials["access_token"],
-        access_token_secret: crosspost.account.credentials["access_token_secret"]
-      )
+      client = Platforms::X.client(crosspost.account)
       username = client.get("users/me").dig("data", "username")
       media_ids = crosspost_config.media.map { |item| @uploads_media.upload(item, client) }
       response = client.post("tweets", {text: crosspost_content, media: ({media_ids:} if media_ids.any?)}.compact.to_json)

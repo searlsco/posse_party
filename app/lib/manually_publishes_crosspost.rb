@@ -8,6 +8,8 @@ class ManuallyPublishesCrosspost
       locked_crosspost.update!(
         status: "wip",
         remote_id: nil,
+        remote_deleted_at: nil,
+        retry_deletion_at: nil,
         url: nil,
         attempts: 0,
         failures: [],

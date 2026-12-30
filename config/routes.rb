@@ -32,7 +32,7 @@ Rails.application.routes.draw do
   resources :posts, only: [:index, :show, :destroy] do
     post :create_crosspost, on: :member
   end
-  resources :crossposts, only: [:show, :destroy] do
+  resources :crossposts, only: [:show, :update, :destroy] do
     member do
       patch :publish
       patch :skip
