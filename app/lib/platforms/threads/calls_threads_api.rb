@@ -5,6 +5,13 @@ class Platforms::Threads
         data&.dig(:id)
       end
 
+      def error_code
+        error = data&.dig(:error)
+        return unless error.is_a?(Hash) && error[:code].is_a?(Integer)
+
+        [error[:code], error[:error_subcode]].grep(Integer).join("/")
+      end
+
       # Threads-specific edge case. If a URL is localhost or otherwise not a "real" place from Threads' perspective, it'll barf when createing the container
       def invalid_link_attachment?
         !success? && data&.dig(:error).present? &&

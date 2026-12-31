@@ -5,13 +5,7 @@
     <%= f.label :auto_delete_crossposts, "Permanently delete old crossposts from #{platform.class::LABEL}" %>
   </div>
   <p>This includes existing crossposts published by POSSE Party. Deletion is permanent. Your original posts and local history are preserved.</p>
-  <% if platform.is_a?(Platforms::Threads) %>
-    <p>Use a business app token with <code>threads_delete</code>. Engagement checks also need <code>threads_manage_insights</code>.</p>
-  <% elsif platform.is_a?(Platforms::Mastodon) %>
-    <p>Checking private posts requires <code>read:statuses</code>. Favourites count as likes and boosts count as reposts.</p>
-  <% elsif platform.is_a?(Platforms::X) %>
-    <p>X may charge for engagement checks and deletions.</p>
-  <% end %>
+  <%= render "deletion_permissions", account: f.object %>
   <div class="grid gap-4 sm:grid-cols-3">
     <div>
       <%= f.label :delete_after_days, "Delete after (days)", class: label_classes %>

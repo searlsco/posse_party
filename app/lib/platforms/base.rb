@@ -1,6 +1,8 @@
 module Platforms
   class Base
-    Engagement = Struct.new(:likes, :reposts)
+    class InvalidToken < StandardError; end
+
+    Engagement = Struct.new(:likes, :reposts, :missing?, :error)
     EMPTY_ARRAY = [].freeze
     EMPTY_HASH = {}.freeze
     SUPPORTED_CHANNELS = %w[feed].freeze

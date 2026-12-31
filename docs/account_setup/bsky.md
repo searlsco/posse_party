@@ -42,3 +42,9 @@ This guide walks through connecting your Bluesky account to POSSE Party so it ca
 
 Once saved, POSSE Party will be able to publish crossposts to your Bluesky account using your site's feed and account settings.
 
+## Enable automatic deletion on an existing account
+
+1. In POSSE Party, open **Accounts** and select Bluesky. The app password you use to publish also works for deletion. Checking likes and reposts needs no extra permissions.
+2. If sign-in fails, check the email address and [create a new app password](#1-create-an-app-password) for the same account. Replace **App Password** in POSSE Party.
+3. Review **Preview by age**, enable **Automatic deletion** and click **Save Account**. POSSE Party checks that it can sign in before saving.
+

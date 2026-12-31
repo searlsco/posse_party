@@ -142,3 +142,9 @@ In this example, the **Person URN** is built by taking the fixed prefix `urn:li:
 ![POSSE Party LinkedIn credentials form showing Person URN](../images/linkedin-16.png)
 
 Once saved, POSSE Party will be able to publish crossposts to your LinkedIn account using your site's feed and account settings, and will remind you via e-mail and the **Logs** page when it is time to renew your LinkedIn access token.
+
+## Enable automatic deletion on an existing account
+
+1. Check that your LinkedIn developer app has the **Share on LinkedIn** product. The `w_member_social` permission used for publishing also allows deletion.
+2. If the token has expired or lacks that permission, open **Accounts** in POSSE Party, select LinkedIn and click **Renew Credentials**. Approve access for the same LinkedIn profile.
+3. Review **Preview by age**, enable **Automatic deletion** and click **Save Account**. LinkedIn uses age alone. Choose **Keep forever** on individual posts you want to protect.

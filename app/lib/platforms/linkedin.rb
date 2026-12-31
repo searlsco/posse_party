@@ -46,9 +46,21 @@ module Platforms
       @finishes_linkedin_post.finish(crosspost)
     end
 
+    def deletion_permissions(account)
+      response = HTTParty.post("https://www.linkedin.com/oauth/v2/introspectToken", timeout: 8,
+        body: account.credentials.slice("client_id", "client_secret").merge(token: account.credentials.fetch("access_token")))
+      return unless response.success?
+      raise InvalidToken if response["active"] == false
+
+      response["scope"]&.split(/[,\s]+/) if response["active"] == true
+    end
+
     def delete_post(crosspost)
-      deletion_outcome(@calls_linkedin_api.call(method: :delete, path: "rest/posts/#{CGI.escape(crosspost.remote_id)}",
-        access_token: crosspost.account.credentials.fetch("access_token")).success?)
+      result = @calls_linkedin_api.call(method: :delete, path: "rest/posts/#{CGI.escape(crosspost.remote_id)}",
+        access_token: crosspost.account.credentials.fetch("access_token"))
+      return Outcome.failure("LinkedIn rejected deletion (HTTP #{result.status}).") if !result.success? && result.status
+
+      deletion_outcome(result.success?)
     end
 
     def renew!(account)

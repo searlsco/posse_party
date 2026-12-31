@@ -51,8 +51,21 @@ module Platforms
       @finishes_mastodon_post.finish(crosspost)
     end
 
+    def deletion_permissions(account)
+      credentials = account.credentials
+      response = HTTParty.get("#{credentials.fetch("base_url").chomp("/")}/oauth/token/info",
+        headers: {"Authorization" => "Bearer #{credentials.fetch("access_token")}"}, timeout: 8, follow_redirects: false)
+      raise InvalidToken if response.code == 401 && response["error"] == "invalid_token"
+      return unless response.success? && response["scope"]
+
+      scopes = Array(response["scope"]).join(" ").split
+      %w[read:statuses write:statuses].select { |scope| scopes.include?(scope) || scopes.include?(scope.split(":").first) }
+    end
+
     def engagement(crosspost)
       status = request_status(:get, crosspost)
+      return Engagement.new(missing?: true) if status == :missing
+
       Engagement.new(status["favourites_count"], status["reblogs_count"]) if status
     end
 
@@ -79,7 +92,7 @@ module Platforms
 
     def request_status(method, crosspost)
       credentials = crosspost.account.credentials
-      base_url = credentials.fetch("base_url")
+      base_url = credentials.fetch("base_url").chomp("/")
       # Status IDs are local to the instance, which the user can change.
       return unless URI(crosspost.url).origin == URI(base_url).origin && crosspost.remote_id.match?(/\A\d+\z/)
 
@@ -87,7 +100,13 @@ module Platforms
       # A write-only token can make even a public read fail.
       response = HTTParty.get(url) if method == :get
       if method == :delete || [401, 403, 404].include?(response.code)
-        response = HTTParty.public_send(method, url, headers: {"Authorization" => "Bearer #{credentials.fetch("access_token")}"})
+        headers = {"Authorization" => "Bearer #{credentials.fetch("access_token")}"}
+        response = HTTParty.public_send(method, url, headers:, follow_redirects: false)
+        # A 404 can hide a private post if the token now belongs to someone else.
+        if response.code == 404 && response.parsed_response.is_a?(Hash) && response["error"].present?
+          owner = HTTParty.get("#{base_url}/api/v1/accounts/verify_credentials", headers:, follow_redirects: false)
+          return :missing if owner.success? && owner["url"].present? && crosspost.url == "#{owner["url"]}/#{crosspost.remote_id}"
+        end
       end
       response if response.success? && response["id"] == crosspost.remote_id
     end

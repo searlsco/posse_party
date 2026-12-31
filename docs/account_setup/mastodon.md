@@ -27,6 +27,7 @@ Already connected Mastodon before POSSE Party could attach media? See [Adding me
 3. Scroll to **Scopes**. Leave `profile` checked, and also check:
     - `write:statuses` to publish posts
     - `write:media` to attach photos and videos to them
+    - `read:statuses` if automatic deletion should check favourites or boosts
 
    Then click **Submit**.
 
@@ -51,6 +52,13 @@ Already connected Mastodon before POSSE Party could attach media? See [Adding me
 ![POSSE Party Mastodon account credentials form](../images/mastodon-7.png)
 
 Once saved, POSSE Party will be able to publish crossposts to your Mastodon account using your site's feed and account settings.
+
+## Enable automatic deletion on an existing account
+
+1. Open **Preferences → Development** on your Mastodon server and select your POSSE Party application.
+2. Keep `profile`, `write:statuses` and `write:media`. Deletion uses `write:statuses`. If you set either engagement threshold, add `read:statuses` so POSSE Party can also check private posts. Save changes.
+3. If you changed scopes, click **Regenerate access token**. Copy the new token and replace **Access token** under **Accounts** in POSSE Party.
+4. Review the age preview, enable **Automatic deletion** and click **Save Account**.
 
 ## Adding media to an existing account
 

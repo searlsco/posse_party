@@ -1,0 +1,38 @@
+<% if (error = account.errors.where(:base, :deletion_permissions).first) %>
+  <p role="alert" class="font-medium text-danger">Changes weren’t saved. <%= error.message %></p>
+<% elsif account.platform_tag == "threads" %>
+  <p>Deletion always requires <code>threads_delete</code>. If you set a likes or reposts threshold, you also need <code>threads_manage_insights</code>.</p>
+<% elsif account.platform_tag == "mastodon" %>
+  <p>Deletion requires <code>write:statuses</code>. Engagement checks also need <code>read:statuses</code>. Favourites count as likes and boosts as reposts.</p>
+<% elsif account.platform_tag == "x" %>
+  <p>X requires Read and write access even for age-only deletion. X may charge for permission checks, engagement checks and deletions.</p>
+<% elsif account.platform_tag == "linkedin" %>
+  <p>Deletion requires <code>w_member_social</code>, the same permission used to publish posts.</p>
+<% elsif account.platform_tag == "bsky" %>
+  <p>Deletion uses your Bluesky app password. Checking likes and reposts needs no extra permissions.</p>
+<% end %>
+<%= tag.details open: error.present? do %>
+  <summary class="cursor-pointer font-medium">Update permissions for <%= account.platform_label %></summary>
+  <ol class="mt-2 list-decimal space-y-1 pl-5">
+    <% case account.platform_tag %>
+    <% when "threads" %>
+      <li>In <%= link_to "Meta for Developers", "https://developers.facebook.com/apps/", class: "underline", target: "_blank" %>, open your app and customise the Threads API use case.</li>
+      <li>Keep <code>threads_basic</code> and <code>threads_content_publish</code>. Add <code>threads_delete</code> and, if you use either threshold, <code>threads_manage_insights</code>.</li>
+      <li>Under Settings → User Token Generator, generate a new access token for your Threads tester. Approve the permissions and paste it into Access Token above.</li>
+    <% when "mastodon" %>
+      <li>On your Mastodon server, open Preferences → Development and select your POSSE Party app.</li>
+      <li>Keep <code>profile</code>, <code>write:statuses</code> and <code>write:media</code>. Add <code>read:statuses</code> for engagement checks and save changes.</li>
+      <li>Click Regenerate access token and paste the new value into Access Token above.</li>
+    <% when "linkedin" %>
+      <li>In the <%= link_to "LinkedIn developer portal", "https://www.linkedin.com/developers/apps", class: "underline", target: "_blank" %>, open your app and enable Share on LinkedIn under Products.</li>
+      <li>Under Manage this account below, click Renew Credentials and grant <code>w_member_social</code> for the same profile. Return to this account.</li>
+    <% when "x" %>
+      <li>In your X developer app, open User authentication settings, choose Read and write and save.</li>
+      <li>Under Keys and tokens, regenerate both the Access Token and Access Token Secret. Replace both values above.</li>
+    <% when "bsky" %>
+      <li>In Bluesky, open Settings → Privacy and security → App passwords and add an app password for POSSE Party.</li>
+      <li>Copy it into App Password above. No additional permissions are needed.</li>
+    <% end %>
+    <li>Enable automatic deletion and click Save Account to check the credentials.</li>
+  </ol>
+<% end %>

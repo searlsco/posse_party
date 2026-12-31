@@ -39,6 +39,25 @@ module Platforms
       ::X::Client.new(**account.credentials.slice(*REQUIRED_CREDENTIALS).symbolize_keys)
     end
 
+    def deletion_permissions(account)
+      # The X client returns only the body. The token's access level is in the headers.
+      client = self.class.client(account)
+      uri = URI.join(client.base_url, "users/me")
+      response = HTTParty.get(uri, headers: client.authenticator.header(Net::HTTP::Get.new(uri)), timeout: 8)
+      raise InvalidToken if self.class.invalid_token?(response)
+
+      level = response.headers["x-access-level"]
+      return unless response.success? && level.present?
+
+      return [] if level == "read"
+
+      ["Read and write access"] if level.start_with?("read-write")
+    end
+
+    def self.invalid_token?(response)
+      response.code.to_i == 401 && (RelaxedJson.parse(response.body) in {errors: [{code: 89}, *]})
+    end
+
     def engagement(crosspost)
       post = self.class.client(crosspost.account).get("tweets/#{crosspost.remote_id}?tweet.fields=public_metrics")["data"]
       if post&.dig("id") == crosspost.remote_id

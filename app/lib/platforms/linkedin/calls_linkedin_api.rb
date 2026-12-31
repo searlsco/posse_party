@@ -1,6 +1,6 @@
 class Platforms::Linkedin
   class CallsLinkedinApi
-    Result = Struct.new(:success?, :data, :headers, :message)
+    Result = Struct.new(:success?, :data, :headers, :message, :status)
 
     def call(method:, path:, access_token:, body: nil)
       url = Platforms::Linkedin::API_BASE_URL + path
@@ -12,6 +12,7 @@ class Platforms::Linkedin
         }
       }
 
+      options[:headers]["X-RestLi-Method"] = "DELETE" if method == :delete
       if body.present?
         options[:headers]["Content-Type"] = "application/json"
         options[:body] = body.to_json
@@ -22,7 +23,7 @@ class Platforms::Linkedin
       if response.success?
         Result.new(success?: true, data: response.parsed_response, headers: response.headers)
       else
-        Result.new(success?: false, data: response.parsed_response, headers: response.headers, message: <<~MSG)
+        Result.new(success?: false, status: response.code, data: response.parsed_response, headers: response.headers, message: <<~MSG)
           Error calling LinkedIn API.
 
           Response:
