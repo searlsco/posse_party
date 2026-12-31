@@ -24,6 +24,7 @@ module Platforms
     IRRELEVANT_CONFIG_OPTIONS = [:append_url_label].freeze
 
     def initialize
+      @calls_linkedin_api = CallsLinkedinApi.new
       @syndicates_linkedin_post = SyndicatesLinkedinPost.new
       @potentially_tells_user_to_renew_linkedin_access_token = PotentiallyTellsUserToRenewLinkedinAccessToken.new
       @finishes_linkedin_post = FinishesLinkedinPost.new
@@ -43,6 +44,11 @@ module Platforms
 
     def finish!(crosspost)
       @finishes_linkedin_post.finish(crosspost)
+    end
+
+    def delete_post(crosspost)
+      deletion_outcome(@calls_linkedin_api.call(method: :delete, path: "rest/posts/#{CGI.escape(crosspost.remote_id)}",
+        access_token: crosspost.account.credentials.fetch("access_token")).success?)
     end
 
     def renew!(account)

@@ -1,5 +1,6 @@
 module Platforms
   class Base
+    Engagement = Struct.new(:likes, :reposts)
     EMPTY_ARRAY = [].freeze
     EMPTY_HASH = {}.freeze
     SUPPORTED_CHANNELS = %w[feed].freeze
@@ -78,6 +79,10 @@ module Platforms
     end
 
     private
+
+    def deletion_outcome(confirmed)
+      confirmed ? Outcome.success : Outcome.failure("The platform did not confirm deletion.")
+    end
 
     def fetch_constant(name, fallback)
       if self.class.const_defined?(name, false)

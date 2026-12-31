@@ -8,6 +8,8 @@ class Account < ApplicationRecord
   normalizes :format_string, :append_url_spacer, :append_url_label, :og_image, :media_fallback, with: ->(v) { v.presence }
 
   validates :platform_tag, :label, presence: true
+  validates :delete_after_days, numericality: {only_integer: true, greater_than: 0}
+  validates :keep_if_likes, :keep_if_reposts, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
   validates :media_fallback, inclusion: {in: PublishesCrosspost::OVERRIDABLE_FIELDS[:media_fallback][:options]}, allow_nil: true
   validate :validate_required_credentials
 

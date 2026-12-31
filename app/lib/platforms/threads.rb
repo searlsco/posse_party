@@ -20,6 +20,7 @@ module Platforms
     IRRELEVANT_CONFIG_OPTIONS = [:append_url_label, :og_image].freeze
 
     def initialize
+      @calls_threads_api = CallsThreadsApi.new
       @syndicates_threads_post = SyndicatesThreadsPost.new
       @renews_threads_access_token = RenewsThreadsAccessToken.new
       @finishes_threads_post = FinishesThreadsPost.new
@@ -39,6 +40,21 @@ module Platforms
 
     def finish!(crosspost)
       @finishes_threads_post.finish(crosspost)
+    end
+
+    def engagement(crosspost)
+      result = @calls_threads_api.call(method: :get, path: "#{crosspost.remote_id}/insights",
+        query: {metric: "likes,reposts", access_token: crosspost.account.credentials.fetch("access_token")})
+      return unless result.success?
+
+      metrics = result.data.fetch(:data).index_by { |metric| metric[:name] }
+      Engagement.new(metrics.dig("likes", :values, 0, :value), metrics.dig("reposts", :values, 0, :value))
+    end
+
+    def delete_post(crosspost)
+      result = @calls_threads_api.call(method: :delete, path: crosspost.remote_id,
+        query: {access_token: crosspost.account.credentials.fetch("access_token")})
+      deletion_outcome(result.success? && result.data[:success] == true && result.data[:deleted_id] == crosspost.remote_id)
     end
 
     def renew!(account)

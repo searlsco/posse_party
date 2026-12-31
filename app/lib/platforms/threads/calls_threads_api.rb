@@ -21,7 +21,7 @@ class Platforms::Threads
       url = API_BASE_URL + path
       response = HTTParty.send(method, url, query: query, format: :plain)
       json = RelaxedJson.parse(response)
-      if json.present? && json.is_a?(Hash) && json[:error].blank?
+      if response.success? && json.present? && json.is_a?(Hash) && json[:error].blank?
         Result.new(success?: true, data: json)
       else
         Result.new(success?: false, data: json, message: <<~MSG)

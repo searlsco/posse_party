@@ -1,0 +1,116 @@
+---
+# Synthetic responses for destructive requests. No live accounts or tokens.
+http_interactions:
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://api.twitter.com/2/tweets/123?tweet.fields=public_metrics
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"id":"123","public_metrics":{"like_count":2,"retweet_count":1}}}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://api.twitter.com/2/tweets/123
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"deleted":true}}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://api.twitter.com/2/tweets/456?tweet.fields=public_metrics
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"id":"456","public_metrics":{"like_count":0}}}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://api.twitter.com/2/tweets/456
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"deleted":true}}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://api.twitter.com/2/tweets/789
+  response:
+    status: {code: 403, message: Forbidden}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"detail":"Forbidden"}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at://did:plc:test/app.bsky.feed.post/abc
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"posts":[{"uri":"at://did:plc:test/app.bsky.feed.post/abc","likeCount":0,"repostCount":0}]}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: post
+    uri: https://bsky.social/xrpc/com.atproto.server.createSession
+    body: {string: '{"identifier":"admin@bsky.social","password":"test123"}'}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"did":"did:plc:test","accessJwt":"test"}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: post
+    uri: https://bsky.social/xrpc/com.atproto.repo.deleteRecord
+    body: {string: '{"repo":"did:plc:test","collection":"app.bsky.feed.post","rkey":"abc"}'}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"commit":{"cid":"test","rev":"123"}}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://social.example/api/v1/statuses/123
+  response:
+    status: {code: 404, message: Not Found}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":"Private post"}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://social.example/api/v1/statuses/123
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"id":"123","favourites_count":1,"reblogs_count":0}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://social.example/api/v1/statuses/123
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"id":"123"}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://graph.threads.net/v1.0/123/insights?access_token=test&metric=likes,reposts
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":[{"name":"likes","values":[{"value":2}]},{"name":"reposts","values":[{"value":0}]}]}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://graph.threads.net/v1.0/123?access_token=test
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"success":true,"deleted_id":"123"}'}
+- recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://api.linkedin.com/rest/posts/urn:li:share:123
+  response:
+    status: {code: 204, message: No Content}
+    body: {string: ''}

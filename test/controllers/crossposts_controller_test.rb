@@ -1,6 +1,17 @@
 require "test_helper"
 
 class CrosspostsControllerTest < ActionDispatch::IntegrationTest
+  def test_keep_forever_exempts_an_individual_crosspost
+    login_as(users(:user))
+    crosspost = posts(:user_post).crossposts.create!(account: accounts(:user_x_account), status: "published", remote_id: "123")
+    get crosspost_path(crosspost)
+    assert_select "button", "Keep forever"
+    patch crosspost_path(crosspost), params: {crosspost: {keep_forever: true, remote_id: "456"}}
+    assert_redirected_to crosspost_path(crosspost)
+    assert_predicate crosspost.reload, :keep_forever?
+    assert_equal "123", crosspost.remote_id
+  end
+
   def test_destroy_deletes_and_redirects
     user = users(:admin) # owns the admin_* fixtures
     login_as(user)
