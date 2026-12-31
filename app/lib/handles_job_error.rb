@@ -4,7 +4,6 @@ class HandlesJobError
   end
 
   def call(job, error)
-    refs = build_refs(job)
     subject = "POSSE Party Error: #{error&.message&.to_s&.truncate(60)}"
     body = <<~MSG
       { error_class: #{job.class.name}, args: #{job.arguments.inspect}, scheduled_at: #{job.scheduled_at}, job_id: #{job.job_id} }
@@ -12,14 +11,18 @@ class HandlesJobError
       #{error.class}: #{error.message}
       #{error.backtrace&.join("\n")}
     MSG
-    @notifies_admins.call(subject: subject, body: body, severity: "danger", badge: true, refs: refs)
+    # Solid Queue runs one fetch at a time per feed and one scheduler job globally.
+    @notifies_admins.call(
+      subject:, body:, severity: "danger", badge: true, refs: build_refs(job),
+      email_cooldown_key: (job.concurrency_key if job.is_a?(FetchFeedJob) || job.is_a?(CheckFeedsJob))
+    )
     raise error
   end
 
   private
 
   def build_refs(job)
-    case job.class
+    case job
     when PublishCrosspostJob, FinishCrosspostJob
       crosspost_id = job.arguments&.first
       crosspost_id ? [{"model" => "Crosspost", "id" => crosspost_id}] : []

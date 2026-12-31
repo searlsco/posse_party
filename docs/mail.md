@@ -4,7 +4,9 @@ POSSE Party was designed to send several important e-mails to help you maintain 
 
 1. Login via email is fully supported (via [searls-auth](https://github.com/searlsco/searls-auth))
 2. OAuth token renewals that require manual intervention (e.g., LinkedIn and YouTube) are sent as links via e-mail
-3. Failures and 500s encountered by the server are delivered with messages stack traces
+3. Admins receive error messages and stack traces for failed jobs and server errors
+
+When a feed check runs out of retries, POSSE Party e-mails each admin at most once per feed every 24 hours. The job that schedules feed checks has a separate 24-hour limit. Every failed job still appears in **Logs**.
 
 Most cloud hosting providers now block outbound SMTP. So in addition to SMTP, POSSE Party also supports a number of other mail providers (enumerated below) that offer HTTP APIs.
 

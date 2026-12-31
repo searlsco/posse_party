@@ -8,7 +8,7 @@ class NotifiesUser
   end
 
   # Either text must be passed or mail/method must be passed (so as to extract them)
-  def notify(user:, severity:, title:, text: nil, mail: nil, method: nil, params: {}, refs: [], badge: false)
+  def notify(user:, severity:, title:, text: nil, mail: nil, method: nil, params: {}, refs: [], badge: false, email_cooldown_key: nil)
     if mail && method
       text, refs = extract_simulated_email_contents(mail, method, params, refs)
     elsif text.nil?
@@ -18,19 +18,24 @@ class NotifiesUser
     if mail == true && method.nil? && params.blank?
       mail = NotificationMailer
       method = :notify
-      params = {subject: title, message: text}
+      params = {user:, subject: title, message: text}
     end
 
     @creates_notification.create!(user:, title:, severity:, text:, refs:, badge: badge).tap do |notification|
-      if @email_capability.determine && mail && method
-        mail.with(params.merge(
-          message: <<~MSG
-            #{params[:message]}
+      next unless mail && method && @email_capability.determine
 
-            See notification at: #{log_url(notification)}
-          MSG
-        )).public_send(method).deliver_later
-      end
+      cooldown = EmailCooldown.find_or_initialize_by(user:, key: email_cooldown_key) if email_cooldown_key
+      next if cooldown&.expires_at&.after?(Now.time)
+
+      next unless mail.with(params.merge(
+        message: <<~MSG
+          #{params[:message]}
+
+          See notification at: #{log_url(notification)}
+        MSG
+      )).public_send(method).deliver_later
+
+      cooldown&.update!(expires_at: Now.from_now(24.hours))
     end
   end
 
