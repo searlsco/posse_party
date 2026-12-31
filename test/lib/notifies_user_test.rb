@@ -20,7 +20,7 @@ class NotifiesUserTest < ActiveSupport::TestCase
       @subject.notify(
         mail: NotificationMailer,
         method: :notify,
-        params: {subject: "S", message: "B"},
+        params: {user: @user, subject: "S", message: "B"},
         user: @user,
         title: "T",
         severity: "warn",
@@ -63,6 +63,7 @@ class NotifiesUserTest < ActiveSupport::TestCase
     assert_equal true, n.badge
     assert_equal 1, ActionMailer::Base.deliveries.size
     m = ActionMailer::Base.deliveries.last
+    assert_equal [@user.email], m.to
     assert_equal "T", m.subject
     assert_match Regexp.new(<<~'RE'.strip % {id: n.id}), m.body.to_s
       Notification sent from POSSE Party at \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z:

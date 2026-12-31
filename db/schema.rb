@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -66,6 +66,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_200000) do
     t.index ["metadata"], name: "index_crossposts_on_metadata", using: :gin
     t.index ["post_id", "account_id"], name: "index_crossposts_on_post_id_and_account_id", unique: true
     t.index ["post_id"], name: "index_crossposts_on_post_id"
+  end
+
+  create_table "email_cooldowns", primary_key: ["user_id", "key"], force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "expires_at", null: false
+    t.string "key", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
   end
 
   create_table "feeds", force: :cascade do |t|
@@ -316,6 +324,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_200000) do
   add_foreign_key "accounts", "users", on_delete: :cascade
   add_foreign_key "crossposts", "accounts", on_delete: :cascade
   add_foreign_key "crossposts", "posts", on_delete: :cascade
+  add_foreign_key "email_cooldowns", "users", on_delete: :cascade
   add_foreign_key "feeds", "users", on_delete: :cascade
   add_foreign_key "invites", "users", column: "invited_by_id"
   add_foreign_key "invites", "users", column: "received_by_id"

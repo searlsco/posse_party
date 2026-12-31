@@ -1,8 +1,10 @@
 class NotificationMailer < ApplicationMailer
   def notify
+    return if params[:admin_only] && !params[:user].admin?
+
     @message = params[:message]
     mail(
-      to: User.where(admin: true).map(&:email),
+      to: params[:user].email,
       subject: params[:subject].presence || "POSSE Party [#{Rails.env}]"
     )
   end
