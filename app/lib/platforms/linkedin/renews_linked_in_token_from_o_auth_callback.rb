@@ -1,6 +1,6 @@
 class Platforms::Linkedin
   class RenewsLinkedInTokenFromOAuthCallback
-    Result = Struct.new(:success?, :account, :message, keyword_init: true)
+    Result = Struct.new(:success?, :account, :message)
 
     def initialize
       @exchanges_short_lived_linkedin_token = ExchangesShortLivedLinkedinToken.new

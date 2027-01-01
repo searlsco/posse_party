@@ -1,7 +1,7 @@
 class ListsPendingCrossposts
   include Rails.application.routes.url_helpers
 
-  Listing = Struct.new(:syndication_paused, :crossposts, keyword_init: true)
+  Listing = Struct.new(:syndication_paused, :crossposts)
 
   def initialize
     @composes_crosspost_preview = ComposesCrosspostPreview.new

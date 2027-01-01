@@ -1,0 +1,21 @@
+---
+# Recorded X client requests with synthetic responses for the photo from bsky_media_photos.
+http_interactions:
+- recorded_at: Fri, 01 Jan 2027 09:30:00 GMT
+  request:
+    method: post
+    uri: https://api.x.com/2/media/upload
+    body: {string: '[multipart]'}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"id":"123","size":12268}}'}
+- recorded_at: Fri, 01 Jan 2027 09:30:00 GMT
+  request:
+    method: post
+    uri: https://api.x.com/2/media/metadata
+    body: {string: '{"id":"123","metadata":{"alt_text":{"text":"A photo"}}}'}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"id":"123","metadata":{"alt_text":{"text":"A photo"}}}}'}

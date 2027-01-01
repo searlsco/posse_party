@@ -18,17 +18,17 @@ class Platforms::Bsky
       else
         # Recorded before anything else can fail, so a retry never posts it again
         crosspost.update!(remote_id: uri, content: post["text"], status: "published", published_at: Now.time)
-        crosspost.update!(url: uri_to_url(uri, session))
+        crosspost.update!(url: "https://bsky.app/profile/#{profile_for(session.did)}/post/#{uri.split("/").last}")
         PublishesCrosspost::Result.new(success?: true)
       end
     end
 
     private
 
-    def uri_to_url(uri, session)
-      bsky_handle = DIDKit::Resolver.new.get_verified_handle(session.did)
-      post_id = uri[/[^\/]+$/]
-      "https://bsky.app/profile/#{bsky_handle}/post/#{post_id}"
+    def profile_for(did)
+      DIDKit::Resolver.new.get_verified_handle(did) || did
+    rescue DIDKit::FormatError
+      did
     end
   end
 end

@@ -105,7 +105,7 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
       patch account_path(account), params: {account: {auto_delete_crossposts: "1", keep_if_likes: "", keep_if_reposts: ""}}
     end
     assert_response :unprocessable_content
-    assert_includes flash[:alert], "Read and write"
+    assert_includes flash[:alert], "missing Read and write access"
     assert_select "details[open]", /Access Token Secret/
     refute_predicate account.reload, :auto_delete_crossposts?
   end

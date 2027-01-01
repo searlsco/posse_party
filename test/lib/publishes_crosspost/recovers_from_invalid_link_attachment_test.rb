@@ -2,7 +2,7 @@ require "test_helper"
 require "mocktail"
 
 class PublishesCrosspost::RecoversFromInvalidLinkAttachmentTest < ActiveSupport::TestCase
-  FakeContent = Struct.new(:string, keyword_init: true)
+  FakeContent = Struct.new(:string)
 
   def setup
     @subject = PublishesCrosspost::RecoversFromInvalidLinkAttachment.new

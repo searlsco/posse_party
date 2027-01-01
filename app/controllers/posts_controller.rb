@@ -4,7 +4,7 @@ class PostsController < MembersController
   set_tab :posts
 
   POSTS_PER_PAGE = 30
-  Page = Struct.new(:number, :last?, keyword_init: true)
+  Page = Struct.new(:number, :last?)
 
   def index
     @query = params[:q]&.strip

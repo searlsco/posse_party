@@ -1,7 +1,7 @@
 class Platforms::Youtube
   class UploadsYoutubeVideo
-    UploadUrlResult = Struct.new(:success?, :message, :upload_url, keyword_init: true)
-    Result = Struct.new(:success?, :message, :video_id, :error, keyword_init: true)
+    UploadUrlResult = Struct.new(:success?, :message, :upload_url)
+    Result = Struct.new(:success?, :message, :video_id, :error)
 
     def upload(account, local_path, title, description)
       upload_result = request_upload_url(account, local_path, title, description)

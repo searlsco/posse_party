@@ -1,5 +1,5 @@
 class PreparesComposeMedia
-  Image = Struct.new(:bytes, :filename, keyword_init: true)
+  Image = Struct.new(:bytes, :filename)
 
   MAX_BYTES = 25.megabytes
   MAX_DIMENSION = 4096

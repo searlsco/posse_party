@@ -1,5 +1,5 @@
 class PersistsAccount
-  Result = Struct.new(:success?, :account, :error_messages, :error, :backfill_success?, :backfill_message, keyword_init: true)
+  Result = Struct.new(:success?, :account, :error_messages, :error, :backfill_success?, :backfill_message)
 
   PERMITTED_PARAMS = [
     :label, :platform_tag, :active, :manually_create_crossposts, :credentials, :manually_publish_crossposts, :crosspost_cooldown, :crosspost_min_age,

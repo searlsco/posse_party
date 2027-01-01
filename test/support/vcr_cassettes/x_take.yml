@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: https://api.twitter.com/2/users/me
+    uri: https://api.x.com/2/users/me
     body:
       encoding: US-ASCII
       string: ''
@@ -12,7 +12,7 @@ http_interactions:
       Accept:
       - "*/*"
       Host:
-      - api.twitter.com
+      - api.x.com
       Content-Type:
       - application/json; charset=utf-8
       User-Agent:
@@ -81,7 +81,7 @@ http_interactions:
   recorded_at: Sun, 02 Feb 2025 12:58:10 GMT
 - request:
     method: post
-    uri: https://api.twitter.com/2/tweets
+    uri: https://api.x.com/2/tweets
     body:
       encoding: UTF-8
       string: '{"text":"Look, all I want from political news—literally the only thing
@@ -93,7 +93,7 @@ http_interactions:
       Accept:
       - "*/*"
       Host:
-      - api.twitter.com
+      - api.x.com
       Content-Type:
       - application/json; charset=utf-8
       User-Agent:

@@ -4,7 +4,7 @@ http_interactions:
 - recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
   request:
     method: get
-    uri: https://api.twitter.com/2/tweets/123?tweet.fields=public_metrics
+    uri: https://api.x.com/2/tweets/123?tweet.fields=public_metrics
   response:
     status: {code: 200, message: OK}
     headers: {Content-Type: [application/json]}
@@ -12,7 +12,7 @@ http_interactions:
 - recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
   request:
     method: delete
-    uri: https://api.twitter.com/2/tweets/123
+    uri: https://api.x.com/2/tweets/123
   response:
     status: {code: 200, message: OK}
     headers: {Content-Type: [application/json]}
@@ -20,7 +20,7 @@ http_interactions:
 - recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
   request:
     method: get
-    uri: https://api.twitter.com/2/tweets/456?tweet.fields=public_metrics
+    uri: https://api.x.com/2/tweets/456?tweet.fields=public_metrics
   response:
     status: {code: 200, message: OK}
     headers: {Content-Type: [application/json]}
@@ -28,7 +28,7 @@ http_interactions:
 - recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
   request:
     method: delete
-    uri: https://api.twitter.com/2/tweets/456
+    uri: https://api.x.com/2/tweets/456
   response:
     status: {code: 200, message: OK}
     headers: {Content-Type: [application/json]}
@@ -36,7 +36,7 @@ http_interactions:
 - recorded_at: Wed, 30 Dec 2026 20:00:00 GMT
   request:
     method: delete
-    uri: https://api.twitter.com/2/tweets/789
+    uri: https://api.x.com/2/tweets/789
   response:
     status: {code: 403, message: Forbidden}
     headers: {Content-Type: [application/json]}
@@ -254,7 +254,7 @@ http_interactions:
 - recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
   request:
     method: delete
-    uri: https://api.twitter.com/2/tweets/790
+    uri: https://api.x.com/2/tweets/790
   response:
     status: {code: 403, message: Forbidden}
     headers: {Content-Type: [application/json], X-Access-Level: [read]}
@@ -262,7 +262,7 @@ http_interactions:
 - recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
   request:
     method: get
-    uri: https://api.twitter.com/2/tweets/791?tweet.fields=public_metrics
+    uri: https://api.x.com/2/tweets/791?tweet.fields=public_metrics
   response:
     status: {code: 401, message: Unauthorized}
     headers: {Content-Type: [application/json]}

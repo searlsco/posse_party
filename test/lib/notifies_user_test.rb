@@ -3,7 +3,7 @@ require "test_helper"
 class NotifiesUserTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
 
-  FakeExtraction = Struct.new(:text, :refs, keyword_init: true)
+  FakeExtraction = Struct.new(:text, :refs)
 
   def setup
     @user = User.create!(

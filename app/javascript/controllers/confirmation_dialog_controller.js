@@ -10,7 +10,10 @@ export default class extends Controller {
   open (event) {
     event.preventDefault()
     this.dialogTarget.showModal()
-    this.focusInput()
+    if (this.hasInputTarget) {
+      this.inputTarget.focus()
+      this.inputTarget.select()
+    }
   }
 
   close (event) {
@@ -52,15 +55,6 @@ export default class extends Controller {
     if (this.hasSubmitTarget) {
       this.enableSubmitButton()
     }
-  }
-
-  focusInput () {
-    if (!this.hasInputTarget) return
-
-    window.requestAnimationFrame(() => {
-      this.inputTarget.focus()
-      this.inputTarget.select()
-    })
   }
 
   enableSubmitButton () {

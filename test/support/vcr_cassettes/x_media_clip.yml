@@ -1,0 +1,31 @@
+---
+# Recorded X client requests with synthetic responses for the video from bsky_media_clip.
+http_interactions:
+- recorded_at: Fri, 01 Jan 2027 09:30:00 GMT
+  request:
+    method: post
+    uri: https://api.x.com/2/media/upload/initialize
+    body: {string: '{"media_type":"video/mp4","media_category":"tweet_video","total_bytes":27380}'}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"id":"456"}}'}
+- recorded_at: Fri, 01 Jan 2027 09:30:00 GMT
+  request:
+    method: post
+    uri: https://api.x.com/2/media/upload/456/append
+    body: {string: '[multipart]'}
+  response:
+    status: {code: 204, message: No Content}
+- recorded_at: Fri, 01 Jan 2027 09:30:00 GMT
+  request: {method: post, uri: https://api.x.com/2/media/upload/456/finalize}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"id":"456","processing_info":{"state":"pending","check_after_secs":0}}}'}
+- recorded_at: Fri, 01 Jan 2027 09:30:00 GMT
+  request: {method: get, uri: 'https://api.x.com/2/media/upload?command=STATUS&media_id=456'}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"id":"456","processing_info":{"state":"failed"}}}'}

@@ -194,7 +194,7 @@ GEM
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
     jmespath (1.7.0)
-    json (3.3.2)
+    json (2.21.2)
     language_server-protocol (3.17.0.6)
     launchy (3.1.1)
       addressable (~> 2.8)
@@ -521,6 +521,7 @@ DEPENDENCIES
   good_migrations
   httparty
   importmap-rails
+  json (< 3)
   letter_opener
   mission_control-jobs
   mocktail
@@ -547,7 +548,7 @@ DEPENDENCIES
   x
 
 RUBY VERSION
-   ruby 4.0.10p0
+  ruby 4.0.10p0
 
 BUNDLED WITH
-   2.6.9
+  4.0.20

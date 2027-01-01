@@ -1,0 +1,20 @@
+---
+# Synthetic DID document with an additional service that DIDKit 0.5 cannot parse.
+http_interactions:
+- recorded_at: Fri, 01 Jan 2027 09:30:00 GMT
+  request: {method: post, uri: https://bsky.social/xrpc/com.atproto.repo.createRecord}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"uri":"at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/abc"}'}
+- recorded_at: Fri, 01 Jan 2027 09:30:00 GMT
+  request: {method: get, uri: https://plc.directory/did:plc:aaaaaaaaaaaaaaaaaaaaaaaa}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/did+json]}
+    body:
+      string: >-
+        {"id":"did:plc:aaaaaaaaaaaaaaaaaaaaaaaa","alsoKnownAs":["at://alice.example.com"],"service":[
+          {"id":"#atproto_pds","type":"AtprotoPersonalDataServer","serviceEndpoint":"https://bsky.social"},
+          {"id":"#extra","type":"Example","serviceEndpoint":{"uri":"https://example.com"}}
+        ]}

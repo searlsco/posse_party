@@ -32,19 +32,14 @@ class CrosspostsControllerTest < ActionDispatch::IntegrationTest
 
     crosspost = crossposts(:admin_bsky_crosspost)
 
-    job = SolidQueue::Job.create!(
-      queue_name: "default",
-      class_name: PublishCrosspostJob.name,
-      arguments: [].to_yaml,
-      concurrency_key: "#{PublishCrosspostJob.name}/#{crosspost.id}"
-    )
+    SolidQueue::Job.enqueue(PublishCrosspostJob.new(crosspost.id))
     process = SolidQueue::Process.create!(
       kind: "worker",
       last_heartbeat_at: Now.time,
       pid: 12345,
       name: "test-worker"
     )
-    SolidQueue::ClaimedExecution.create!(job: job, process: process)
+    SolidQueue::ReadyExecution.claim(["default"], 1, process.id)
 
     delete crosspost_path(crosspost)
 

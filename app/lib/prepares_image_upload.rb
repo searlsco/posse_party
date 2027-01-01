@@ -1,5 +1,5 @@
 class PreparesImageUpload
-  Image = Struct.new(:bytes, :content_type, :width, :height, keyword_init: true)
+  Image = Struct.new(:bytes, :content_type, :width, :height)
 
   JPEG_QUALITIES = [90, 80, 70, 60].freeze
 

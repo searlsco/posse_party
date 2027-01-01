@@ -1,6 +1,6 @@
 class Platforms::Youtube
   class DownloadsVideo
-    Result = Struct.new(:success?, :message, :file_path, :error, keyword_init: true)
+    Result = Struct.new(:success?, :message, :file_path, :error)
 
     def download(video_url)
       temp_file = Tempfile.new(["youtube_video", ".mp4"])

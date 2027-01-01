@@ -1,7 +1,7 @@
 require "test_helper"
 
 class DeletesCrosspostTest < ActiveSupport::TestCase
-  FakeJob = Struct.new(:claimed_execution, keyword_init: true)
+  FakeJob = Struct.new(:claimed_execution)
 
   def setup
     @finder = Mocktail.of_next(FindsJobsForCrosspost)
