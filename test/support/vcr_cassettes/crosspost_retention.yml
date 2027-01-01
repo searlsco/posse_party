@@ -114,3 +114,197 @@ http_interactions:
   response:
     status: {code: 204, message: No Content}
     body: {string: ''}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://social.example/api/v1/statuses/456
+  response:
+    status: {code: 404, message: Not Found}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":"Record not found"}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://social.example/api/v1/statuses/456
+  response:
+    status: {code: 404, message: Not Found}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":"Record not found"}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at://did:plc:test/app.bsky.feed.post/gone
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"posts":[]}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://bsky.social/xrpc/com.atproto.repo.getRecord?collection=app.bsky.feed.post&repo=did:plc:test&rkey=gone
+  response:
+    status: {code: 400, message: Bad Request}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":"RecordNotFound"}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at://did:plc:test/app.bsky.feed.post/unindexed
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"posts":[]}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://bsky.social/xrpc/com.atproto.repo.getRecord?collection=app.bsky.feed.post&repo=did:plc:test&rkey=unindexed
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"uri":"at://did:plc:test/app.bsky.feed.post/unindexed","value":{}}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: delete
+    uri: https://graph.threads.net/v1.0/123?access_token=publish-only
+  response:
+    status: {code: 403, message: Forbidden}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":{"code":10,"message":"Access denied secret-token"}}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://graph.threads.net/v1.0/debug_token?access_token=publish-only&input_token=publish-only
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"is_valid":true,"scopes":["threads_basic","threads_content_publish"]}}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: delete
+    uri: https://graph.threads.net/v1.0/123?access_token=permitted
+  response:
+    status: {code: 400, message: Bad Request}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":{"code":100,"error_subcode":33,"message":"Object missing or inaccessible secret-token"}}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://graph.threads.net/v1.0/debug_token?access_token=permitted&input_token=permitted
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"is_valid":true,"scopes":["threads_basic","threads_delete"]}}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: delete
+    uri: https://api.linkedin.com/rest/posts/urn:li:share:456
+  response:
+    status: {code: 403, message: Forbidden}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"status":403,"message":"Access denied"}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: post
+    uri: https://www.linkedin.com/oauth/v2/introspectToken
+    body: {string: 'client_id=linkedin-client-id&client_secret=linkedin-client-secret&token=linkedin-access-token'}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"active":true,"scope":"openid,profile,w_member_social"}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://social.example/api/v1/accounts/verify_credentials
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"url":"https://social.example/@tester"}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://social.example/oauth/token/info
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"scope":["read:statuses","write:statuses"]}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://write.example/api/v1/statuses/123
+  response:
+    status: {code: 404, message: Not Found}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":"Record not found"}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://write.example/api/v1/statuses/123
+  response:
+    status: {code: 403, message: Forbidden}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":"This action is outside the authorized scopes"}'}
+- recorded_at: Thu, 31 Dec 2026 19:00:00 GMT
+  request:
+    method: get
+    uri: https://write.example/oauth/token/info
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"scope":"profile write:statuses write:media"}'}
+- recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://api.twitter.com/2/tweets/790
+  response:
+    status: {code: 403, message: Forbidden}
+    headers: {Content-Type: [application/json], X-Access-Level: [read]}
+    body: {string: '{"detail":"Permission denied secret-token"}'}
+- recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://api.twitter.com/2/tweets/791?tweet.fields=public_metrics
+  response:
+    status: {code: 401, message: Unauthorized}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"errors":[{"code":89,"message":"Invalid or expired token secret-token"}]}'}
+- recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
+  request:
+    method: post
+    uri: https://www.linkedin.com/oauth/v2/introspectToken
+    body: {string: 'client_id=linkedin-client-id&client_secret=linkedin-client-secret&token=expired'}
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"active":false,"status":"expired"}'}
+- recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://expired.example/api/v1/statuses/123
+  response:
+    status: {code: 401, message: Unauthorized}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":"The access token is invalid"}'}
+- recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://expired.example/oauth/token/info
+  response:
+    status: {code: 401, message: Unauthorized}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":"invalid_token","error_description":"invalid secret-token"}'}
+- recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
+  request:
+    method: delete
+    uri: https://graph.threads.net/v1.0/123?access_token=expired
+  response:
+    status: {code: 400, message: Bad Request}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"error":{"code":190,"message":"Invalid token secret-token"}}'}
+- recorded_at: Thu, 31 Dec 2026 20:00:00 GMT
+  request:
+    method: get
+    uri: https://graph.threads.net/v1.0/debug_token?access_token=expired&input_token=expired
+  response:
+    status: {code: 200, message: OK}
+    headers: {Content-Type: [application/json]}
+    body: {string: '{"data":{"is_valid":false,"scopes":["threads_basic","threads_delete"]}}'}

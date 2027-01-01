@@ -25,6 +25,8 @@ Before you start, make sure you’ve created a Meta app with the Threads use cas
 
 2. Under **threads_content_publish**, click **+ Add**.
 
+   For automatic deletion, also add `threads_delete`. If you set a likes or reposts threshold, add `threads_manage_insights` too. Clearing both thresholds only removes the need for insights.
+
 ![Meta app dashboard with customize link for Access the Threads API](../images/threads-1.png)
 
 3. After a short wait, confirm both **threads_basic** and **threads_content_publish** say **Ready for testing**.
@@ -111,3 +113,9 @@ The Threads tester will appear as **Pending**.
 ![POSSE Party create account screen with Threads selected](../images/threads-20.png)
 
 Once saved, POSSE Party will be able to publish crossposts to your Threads account using your site's feed and account settings.
+
+## Enable automatic deletion on an existing account
+
+1. In your Meta app, [customise the Threads use case](#1-enable-threads-permissions-for-testing). Keep the publishing permissions and add [the deletion permission](https://developers.facebook.com/documentation/threads/posts/delete-posts/) and any [insights permission](https://developers.facebook.com/documentation/threads/insights) you need.
+2. [Generate a new token](#4-generate-a-test-user-access-token) for the same Threads tester and approve the additional permissions. Refreshing the old token keeps its existing permissions.
+3. In POSSE Party, open **Accounts**, select your Threads account and replace **Access Token**. Review the age preview, enable **Automatic deletion** and click **Save Account**. POSSE Party checks the tester token before saving.

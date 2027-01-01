@@ -54,21 +54,35 @@ module Platforms
       @finishes_video_post.finish(crosspost)
     end
 
+    def deletion_permissions(account)
+      session = @opens_session.open(account)
+      ["app password"] if session.did.present? && session.access_token.present?
+    end
+
     def engagement(crosspost)
       response = HTTParty.get("https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts", query: {uris: crosspost.remote_id})
+      return unless response.success?
+      # An empty public feed can also mean the index is behind the repository.
+      if response["posts"] == []
+        session = @opens_session.open(crosspost.account)
+        return unless (record = post_record(session, crosspost))
+
+        lookup = HTTParty.get("#{session.pds}/xrpc/com.atproto.repo.getRecord", query: record)
+        return Engagement.new(missing?: lookup.code == 400 && lookup["error"] == "RecordNotFound")
+      end
+
       post = response["posts"]&.first
-      Engagement.new(post["likeCount"], post["repostCount"]) if response.success? && post&.dig("uri") == crosspost.remote_id
+      Engagement.new(post["likeCount"], post["repostCount"]) if post&.dig("uri") == crosspost.remote_id
     end
 
     def delete_post(crosspost)
       session = @opens_session.open(crosspost.account)
-      rkey = crosspost.remote_id[%r{\Aat://#{Regexp.escape(session.did)}/app\.bsky\.feed\.post/([^/]+)\z}, 1]
-      return Outcome.failure("Post does not belong to this Bluesky account.") unless rkey
+      return Outcome.failure("Post does not belong to this Bluesky account.") unless (record = post_record(session, crosspost))
 
       # bskyrb 0.5.3 passes the session instead of its PDS URL to delete_record_uri.
       response = HTTParty.post("#{session.pds}/xrpc/com.atproto.repo.deleteRecord",
         headers: {"Authorization" => "Bearer #{session.access_token}", "Content-Type" => "application/json"},
-        body: {repo: session.did, collection: "app.bsky.feed.post", rkey:}.to_json)
+        body: record.to_json)
       deletion_outcome(response.success? && response.parsed_response.is_a?(Hash) && response["error"].blank?)
     end
 
@@ -96,6 +110,13 @@ module Platforms
         # Fallback to simple link
         %(<p><a href="#{crosspost.url}" target="_blank" rel="noopener">View on Bluesky</a></p>)
       end
+    end
+
+    private
+
+    def post_record(session, crosspost)
+      rkey = crosspost.remote_id[%r{\Aat://#{Regexp.escape(session.did)}/app\.bsky\.feed\.post/([^/]+)\z}, 1]
+      {repo: session.did, collection: "app.bsky.feed.post", rkey:} if rkey
     end
   end
 end

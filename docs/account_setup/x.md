@@ -126,3 +126,9 @@ Once your developer account is approved:
 ![POSSE Party X account credentials form](../images/x-24.png)
 
 Once saved, POSSE Party will be able to publish crossposts to your X account using your site's feed and account settings.
+
+## Enable automatic deletion on an existing account
+
+1. In your X developer app, open [User authentication settings](#3-configure-your-app-and-user-authentication). Confirm **Read and write** is selected, even if you leave both engagement thresholds blank.
+2. If you changed permissions or the token was revoked, open **Keys and tokens**. Regenerate **Access Token and Secret** for the same account. In POSSE Party, open **Accounts**, select X and replace both values.
+3. Review **Preview by age**, enable **Automatic deletion** and click **Save Account**. X may charge for the permission check, engagement lookups and deletions.

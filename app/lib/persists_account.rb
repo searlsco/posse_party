@@ -10,6 +10,7 @@ class PersistsAccount
 
   def initialize
     @backfills_missing_crossposts = CreatesMissingCrosspostsForAccount.new
+    @checks_deletion_permissions = ChecksDeletionPermissions.new
   end
 
   def create(user:, params:)
@@ -63,7 +64,7 @@ class PersistsAccount
       if params[:account_credentials].present?
         merge_required_credentials!(account, params[:account_credentials])
       end
-      ok = account.save
+      ok = can_enable_deletion?(account) && account.save
     rescue JSON::ParserError => e
       account.errors.add(:credentials, "Invalid JSON: #{e.message}")
       if account.persisted?
@@ -76,6 +77,20 @@ class PersistsAccount
 
     errors = account.errors.full_messages
     Result.new(success?: ok, account: account, error_messages: errors, error: errors.first, backfill_success?: true, backfill_message: nil)
+  end
+
+  def can_enable_deletion?(account)
+    return true unless account.auto_delete_crossposts?
+    return true unless account.auto_delete_crossposts_changed? || account.credentials_changed? ||
+      account.keep_if_likes_changed? || account.keep_if_reposts_changed?
+    return false unless account.valid?
+
+    check = @checks_deletion_permissions.check(account)
+    if check.failure?
+      account.restore_auto_delete_crossposts!
+      account.errors.add(:base, :deletion_permissions, message: check.message)
+    end
+    check.success?
   end
 
   def filter_disabled_feed_ids(user, ids)

@@ -10,12 +10,147 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#account_auto_delete_crossposts:not([checked])"
     assert_select "a[href=?]", crosspost_path(crosspost)
 
-    patch account_path(account), params: {account: {auto_delete_crossposts: "1", delete_after_days: "31", keep_if_likes: "", keep_if_reposts: "10"}}
+    perfect_vcr_match("x_shot", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1", delete_after_days: "31", keep_if_likes: "", keep_if_reposts: "10"}}
+    end
     assert_predicate account.reload, :auto_delete_crossposts?
     assert_nil account.keep_if_likes
     assert_equal 10, account.keep_if_reposts
     follow_redirect!
     assert_select "a[href=?]", crosspost_path(crosspost), count: 0
+  end
+
+  def test_threads_requires_delete_and_insights_permissions_before_enabling
+    login_as(users(:user))
+    account = New.create(Account, user: users(:user), platform_tag: "threads", credentials: {access_token: "publish-only"})
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1"}}
+    end
+    assert_response :unprocessable_content
+    refute_predicate account.reload, :auto_delete_crossposts?
+    assert_includes flash[:alert], "threads_delete"
+    assert_includes flash[:alert], "threads_manage_insights"
+    assert_select "#account_auto_delete_crossposts:not([checked])"
+    assert_select "details[open]", /User Token Generator/
+  end
+
+  def test_threads_checks_the_replacement_token_and_only_requires_insights_for_thresholds
+    login_as(users(:user))
+    account = New.create(Account, user: users(:user), platform_tag: "threads", credentials: {access_token: "publish-only"})
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1", keep_if_likes: "", keep_if_reposts: ""},
+                                            account_credentials: {access_token: "delete-only"}}
+    end
+    assert_predicate account.reload, :auto_delete_crossposts?
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {keep_if_likes: "5"}}
+    end
+    assert_response :unprocessable_content
+    assert_includes flash[:alert], "threads_manage_insights"
+    assert_nil account.reload.keep_if_likes
+  end
+
+  def test_an_unverifiable_token_cannot_enable_deletion_but_can_disable_it
+    login_as(users(:user))
+    account = New.create(Account, user: users(:user), platform_tag: "threads", credentials: {access_token: "invalid"})
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1"}}
+      assert_response :unprocessable_content
+      refute_predicate account.reload, :auto_delete_crossposts?
+      assert_includes flash[:alert], "Threads"
+      refute_includes flash[:alert], "secret-token"
+      account.update!(auto_delete_crossposts: true)
+      patch account_path(account), params: {account: {auto_delete_crossposts: "0"}}
+    end
+    assert_redirected_to edit_account_path(account)
+    refute_predicate account.reload, :auto_delete_crossposts?
+  end
+
+  def test_mastodon_requires_read_access_for_engagement_and_accepts_broad_scopes
+    login_as(users(:user))
+    account = New.create(Account, user: users(:user), platform_tag: "mastodon",
+      credentials: {base_url: "https://write.example", access_token: "test"})
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1"}}
+      assert_response :unprocessable_content
+      assert_includes flash[:alert], "read:statuses"
+      assert_select "details[open]", /Regenerate access token/
+      refute_predicate account.reload, :auto_delete_crossposts?
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1"},
+                                            account_credentials: {base_url: "https://readwrite.example", access_token: "updated"}}
+    end
+    assert_predicate account.reload, :auto_delete_crossposts?
+  end
+
+  def test_linkedin_requires_member_social_permission
+    login_as(users(:user))
+    account = accounts(:user_linkedin_account)
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1"}}
+    end
+    assert_response :unprocessable_content
+    assert_includes flash[:alert], "w_member_social"
+    assert_select "details[open]", /Renew Credentials/
+    refute_predicate account.reload, :auto_delete_crossposts?
+    perfect_vcr_match("crosspost_retention", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1"}}
+    end
+    assert_predicate account.reload, :auto_delete_crossposts?
+  end
+
+  def test_read_only_x_tokens_cannot_enable_deletion
+    login_as(users(:user))
+    account = accounts(:user_x_account)
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1", keep_if_likes: "", keep_if_reposts: ""}}
+    end
+    assert_response :unprocessable_content
+    assert_includes flash[:alert], "Read and write"
+    assert_select "details[open]", /Access Token Secret/
+    refute_predicate account.reload, :auto_delete_crossposts?
+  end
+
+  def test_bluesky_requires_a_working_app_password
+    login_as(users(:admin))
+    account = accounts(:admin_bsky_account)
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1"}}
+    end
+    assert_response :unprocessable_content
+    assert_includes flash[:alert], "app password"
+    assert_select "details[open]", /App passwords/
+    refute_predicate account.reload, :auto_delete_crossposts?
+    perfect_vcr_match("crosspost_retention", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1"}}
+    end
+    assert_predicate account.reload, :auto_delete_crossposts?
+  end
+
+  def test_mastodon_write_access_is_enough_for_age_only_deletion
+    login_as(users(:user))
+    account = New.create(Account, user: users(:user), platform_tag: "mastodon",
+      credentials: {base_url: "https://write.example", access_token: "test"})
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {auto_delete_crossposts: "1", keep_if_likes: "", keep_if_reposts: ""}}
+    end
+    assert_predicate account.reload, :auto_delete_crossposts?
+    perfect_vcr_match("deletion_permissions", except: [:headers]) do
+      patch account_path(account), params: {account: {keep_if_reposts: "5"}}
+    end
+    assert_response :unprocessable_content
+    assert_includes flash[:alert], "read:statuses"
+    assert_nil account.reload.keep_if_reposts
+  end
+
+  def test_deletion_requirements_are_visible_before_opening_the_guide
+    login_as(users(:admin))
+    get edit_account_path(accounts(:admin_bsky_account))
+    assert_select "fieldset > p", /app password/
+    login_as(users(:user))
+    get edit_account_path(accounts(:user_linkedin_account))
+    assert_select "fieldset > p code", "w_member_social"
+    get edit_account_path(accounts(:user_x_account))
+    assert_select "fieldset > p", /Read and write/
   end
 
   def test_retention_fields_follow_platform_support
