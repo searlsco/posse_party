@@ -18,8 +18,8 @@ class ExtractsTextFromSimulatedEmailTest < ActiveSupport::TestCase
     end
   end
 
-  FakeBody = Struct.new(:decoded, keyword_init: true)
-  FakeMessage = Struct.new(:text_part, :html_part, :content_type, :body, keyword_init: true)
+  FakeBody = Struct.new(:decoded)
+  FakeMessage = Struct.new(:text_part, :html_part, :content_type, :body)
 
   class FakeMailer
     def self.with(params)

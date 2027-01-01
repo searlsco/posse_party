@@ -3,8 +3,7 @@ class Platforms::Instagram
     :media_type,  # "IMAGE" | "REELS" | "CAROUSEL" | "STORIES"
     :url,         # source URL for attribution/caption building
     :medias,      # array<Platforms::Instagram::Media>
-    :caption,     # string or nil for stories
-    keyword_init: true
+    :caption      # string or nil for stories
   )
   end
 end

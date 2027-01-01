@@ -1,8 +1,8 @@
 require "test_helper"
 
 class TranslatesInstagramPostTest < ActiveSupport::TestCase
-  FakePost = Struct.new(:url, :media, keyword_init: true)
-  FakeCrosspost = Struct.new(:post, :content, keyword_init: true)
+  FakePost = Struct.new(:url, :media)
+  FakeCrosspost = Struct.new(:post, :content)
 
   def test_translates_poster_url_to_cover_url
     translator = Platforms::Instagram::TranslatesInstagramPost.new

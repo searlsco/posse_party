@@ -1,5 +1,5 @@
 class InvitesUser
-  Result = Struct.new(:invite, :errors, :email_draft, :delivered?, :success?, keyword_init: true)
+  Result = Struct.new(:invite, :errors, :email_draft, :delivered?, :success?)
 
   def initialize
     @email_capability = DeterminesEmailCapability.new

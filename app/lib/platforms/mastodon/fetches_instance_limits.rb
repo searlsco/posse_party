@@ -1,6 +1,6 @@
 class Platforms::Mastodon
   class FetchesInstanceLimits
-    Limits = Struct.new(:max_media_attachments, :image_size_limit, :video_size_limit, :supported_mime_types, keyword_init: true)
+    Limits = Struct.new(:max_media_attachments, :image_size_limit, :video_size_limit, :supported_mime_types)
 
     # Mastodon's own defaults, for servers (older ones, or other software speaking its API) that don't say
     # https://github.com/mastodon/mastodon/blob/main/app/models/media_attachment.rb

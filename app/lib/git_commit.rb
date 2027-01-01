@@ -1,7 +1,7 @@
 require "open3"
 
 class GitCommit
-  Commit = Struct.new(:sha, :short_sha, :url, keyword_init: true)
+  Commit = Struct.new(:sha, :short_sha, :url)
 
   def identify(env: ENV, repo_path: Rails.root)
     sha = normalize(env["GIT_COMMIT"])

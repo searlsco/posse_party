@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: https://api.twitter.com/2/users/me
+    uri: https://api.x.com/2/users/me
     body:
       encoding: US-ASCII
       string: ''
@@ -12,16 +12,11 @@ http_interactions:
       Accept:
       - "*/*"
       Host:
-      - api.twitter.com
+      - api.x.com
       Content-Type:
       - application/json; charset=utf-8
       User-Agent:
       - X-Client/0.14.1 ruby/3.4.1 (arm64-darwin24)
-      Authorization:
-      - OAuth oauth_consumer_key="U99tE3teVm0pRu0iXglZGhYxp", oauth_nonce="22f98801e6c16f241edffec5e716ac38",
-        oauth_signature="U5VkYXA5peQW7u%2Fk4ZVIZ7Z0dg8%3D", oauth_signature_method="HMAC-SHA1",
-        oauth_timestamp="1738501798", oauth_token="OAUTH_TOKEN_PLACEHOLDER",
-        oauth_version="1.0"
   response:
     status:
       code: 200
@@ -86,7 +81,7 @@ http_interactions:
   recorded_at: Sun, 02 Feb 2025 13:09:58 GMT
 - request:
     method: post
-    uri: https://api.twitter.com/2/tweets
+    uri: https://api.x.com/2/tweets
     body:
       encoding: UTF-8
       string: "{\"text\":\"Orlando, I love you \U0001F3B6 https://justin.searls.co/shots/2024-10-28-09h56m20s/\"}"
@@ -96,16 +91,11 @@ http_interactions:
       Accept:
       - "*/*"
       Host:
-      - api.twitter.com
+      - api.x.com
       Content-Type:
       - application/json; charset=utf-8
       User-Agent:
       - X-Client/0.14.1 ruby/3.4.1 (arm64-darwin24)
-      Authorization:
-      - OAuth oauth_consumer_key="U99tE3teVm0pRu0iXglZGhYxp", oauth_nonce="ea707b588a7bb0fb11fc7047664a47de",
-        oauth_signature="hciM%2BGD7mqFHstsJvJ0OEep7Yn0%3D", oauth_signature_method="HMAC-SHA1",
-        oauth_timestamp="1738501798", oauth_token="OAUTH_TOKEN_PLACEHOLDER",
-        oauth_version="1.0"
   response:
     status:
       code: 201

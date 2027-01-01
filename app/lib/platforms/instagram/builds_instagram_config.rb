@@ -1,5 +1,5 @@
 class Platforms::Instagram
-  Config = Struct.new(:app_id, :app_secret, :user_id, :access_token, :access_token_refreshed_at, keyword_init: true)
+  Config = Struct.new(:app_id, :app_secret, :user_id, :access_token, :access_token_refreshed_at)
 
   class BuildsInstagramConfig
     def build(account)

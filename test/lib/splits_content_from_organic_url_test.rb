@@ -1,7 +1,7 @@
 require "test_helper"
 
 class SplitsContentFromOrganicUrlTest < ActiveSupport::TestCase
-  FakeConfig = Struct.new(:attach_link, :url, keyword_init: true)
+  FakeConfig = Struct.new(:attach_link, :url)
 
   def setup
     @subject = SplitsContentFromOrganicUrl.new

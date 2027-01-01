@@ -1,5 +1,5 @@
 class VerifiesSmtpConnection
-  Result = Struct.new(:configured?, :connected?, :error, keyword_init: true)
+  Result = Struct.new(:configured?, :connected?, :error)
 
   def verify
     if ses_delivery?

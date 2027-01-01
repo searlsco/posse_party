@@ -1,5 +1,5 @@
 class PublishesCrosspost
-  Result = Struct.new(:success?, :message, :error, :unretriable?, :needs_to_finish?, keyword_init: true)
+  Result = Struct.new(:success?, :message, :error, :unretriable?, :needs_to_finish?)
   UnretriableError = Class.new(StandardError)
   RecoverableError = Class.new(StandardError)
   RecoverableLinkAttachmentError = Class.new(RecoverableError)

@@ -1,5 +1,5 @@
 class BuildsInviteEmail
-  EmailDraft = Struct.new(:subject, :body, :register_url, keyword_init: true)
+  EmailDraft = Struct.new(:subject, :body, :register_url)
 
   SUBJECT = "You're invited to my POSSE Party!".freeze
 

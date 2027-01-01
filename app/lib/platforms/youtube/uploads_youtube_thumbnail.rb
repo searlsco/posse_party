@@ -1,6 +1,6 @@
 class Platforms::Youtube
   class UploadsYoutubeThumbnail
-    Result = Struct.new(:success?, :message, :error, keyword_init: true)
+    Result = Struct.new(:success?, :message, :error)
 
     def upload(account, video_id, poster_url)
       return Result.new(success?: true) if poster_url.blank?

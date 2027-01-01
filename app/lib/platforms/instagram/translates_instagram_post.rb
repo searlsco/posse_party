@@ -15,9 +15,8 @@ class Platforms::Instagram::TranslatesInstagramPost
 
   def from_json(serialized_post)
     deserialized_post = JSON.parse(serialized_post, symbolize_names: true)
-    Platforms::Instagram::Post.new(deserialized_post.merge(
-      medias: deserialized_post.fetch(:medias, []).map { |m| Platforms::Instagram::Media.new(m) }
-    ))
+    Platforms::Instagram::Post.new(**deserialized_post,
+      medias: deserialized_post.fetch(:medias, []).map { |media| Platforms::Instagram::Media.new(**media) })
   end
 
   private
@@ -30,10 +29,10 @@ class Platforms::Instagram::TranslatesInstagramPost
 
   def instagram_media_from_post_media(post_media)
     Platforms::Instagram::Media.new(
-      post_media.slice("url", "container_id").merge(
-        cover_url: post_media["poster_url"],
-        media_type: (post_media["type"] == "video") ? "VIDEO" : "IMAGE"
-      )
+      url: post_media["url"],
+      container_id: post_media["container_id"],
+      cover_url: post_media["poster_url"],
+      media_type: (post_media["type"] == "video") ? "VIDEO" : "IMAGE"
     )
   end
 end

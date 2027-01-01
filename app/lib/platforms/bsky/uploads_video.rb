@@ -3,7 +3,7 @@ class Platforms::Bsky
   class UploadsVideo
     VIDEO_SERVICE_URL = "https://video.bsky.app"
     MAX_VIDEO_BYTES = 100.megabytes
-    JobStatus = Struct.new(:job_id, :blob, :failure, keyword_init: true)
+    JobStatus = Struct.new(:job_id, :blob, :failure)
 
     def initialize
       @downloads_media = DownloadsMedia.new

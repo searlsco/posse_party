@@ -27,6 +27,7 @@ gem "bskyrb"
 gem "didkit"
 gem "x"
 gem "twitter-text", require: false
+gem "json", "< 3" # twitter-text passes a positional options hash to JSON.parse
 
 # Engine stuff
 gem "searls-auth"

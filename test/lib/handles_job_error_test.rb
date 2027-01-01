@@ -3,8 +3,8 @@ require "test_helper"
 class HandlesJobErrorTest < ActiveSupport::TestCase
   include ActionMailer::TestHelper
 
-  FakeJobClass = Struct.new(:name, keyword_init: true)
-  FakeJob = Struct.new(:class, :arguments, :scheduled_at, :job_id, keyword_init: true)
+  FakeJobClass = Struct.new(:name)
+  FakeJob = Struct.new(:class, :arguments, :scheduled_at, :job_id)
 
   def setup
     @error = StandardError.new("Job failed")

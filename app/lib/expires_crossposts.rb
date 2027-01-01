@@ -63,9 +63,9 @@ class ExpiresCrossposts
     result = api.delete_post(crosspost)
     result.success? ? mark_deleted(crosspost) : result
   rescue X::Forbidden, X::Unauthorized => e
-    if Platforms::X.invalid_token?(e.response)
+    if Platforms::X.invalid_token?(e)
       @checks_deletion_permissions.rejected_credentials(account)
-    elsif e.response["x-access-level"] == "read"
+    elsif e.headers["x-access-level"] == "read"
       Outcome.failure("Your X token needs Read and write access.", :missing_permissions)
     else
       Outcome.failure("X rejected the request (#{e.class}). Check Read and write access under ‘Update permissions’.")

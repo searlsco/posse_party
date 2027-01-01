@@ -10,8 +10,7 @@ class ChecksSystemStatus
     :database_error,
     :worker_connected,
     :worker_error,
-    :checked_at,
-    keyword_init: true
+    :checked_at
   ) do
     def overall
       return :red if smtp_configured && smtp_connected == false

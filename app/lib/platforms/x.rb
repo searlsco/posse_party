@@ -35,38 +35,39 @@ module Platforms
       @syndicates_x_post.syndicate!(crosspost, crosspost_config, crosspost_content.string)
     end
 
-    def self.client(account)
-      ::X::Client.new(**account.credentials.slice(*REQUIRED_CREDENTIALS).symbolize_keys)
+    def self.with_client(account, **options)
+      client = ::X::Client.new(**account.credentials.slice(*REQUIRED_CREDENTIALS).symbolize_keys, **options)
+      yield client
+    ensure
+      client&.close
     end
 
     def deletion_permissions(account)
-      # The X client returns only the body. The token's access level is in the headers.
-      client = self.class.client(account)
-      uri = URI.join(client.base_url, "users/me")
-      response = HTTParty.get(uri, headers: client.authenticator.header(Net::HTTP::Get.new(uri)), timeout: 8)
-      raise InvalidToken if self.class.invalid_token?(response)
-
-      level = response.headers["x-access-level"]
-      return unless response.success? && level.present?
-
+      level = self.class.with_client(account, open_timeout: 8, read_timeout: 8) do |client|
+        client.get_stream("users/me") { |response| response.headers["x-access-level"] }
+      end
       return [] if level == "read"
 
-      ["Read and write access"] if level.start_with?("read-write")
+      ["Read and write access"] if level&.start_with?("read-write")
+    rescue ::X::Unauthorized => e
+      raise InvalidToken if self.class.invalid_token?(e)
     end
 
-    def self.invalid_token?(response)
-      response.code.to_i == 401 && (RelaxedJson.parse(response.body) in {errors: [{code: 89}, *]})
+    def self.invalid_token?(error)
+      error.status == 401 && (RelaxedJson.parse(error.body) in {errors: [{code: 89}, *]})
     end
 
     def engagement(crosspost)
-      post = self.class.client(crosspost.account).get("tweets/#{crosspost.remote_id}?tweet.fields=public_metrics")["data"]
+      post = self.class.with_client(crosspost.account) do |client|
+        client.get("tweets/#{crosspost.remote_id}?tweet.fields=public_metrics")["data"]
+      end
       if post&.dig("id") == crosspost.remote_id
         Engagement.new(post.dig("public_metrics", "like_count"), post.dig("public_metrics", "retweet_count"))
       end
     end
 
     def delete_post(crosspost)
-      response = self.class.client(crosspost.account).delete("tweets/#{crosspost.remote_id}")
+      response = self.class.with_client(crosspost.account) { |client| client.delete("tweets/#{crosspost.remote_id}") }
       deletion_outcome(response.dig("data", "deleted") == true)
     end
 

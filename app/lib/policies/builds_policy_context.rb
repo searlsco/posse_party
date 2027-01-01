@@ -1,6 +1,6 @@
 module Policies
   class BuildsPolicyContext
-    Context = Struct.new(:app_host, :updated_on, keyword_init: true)
+    Context = Struct.new(:app_host, :updated_on)
 
     def build(request)
       Context.new(

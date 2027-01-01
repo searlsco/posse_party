@@ -1,6 +1,14 @@
 require "test_helper"
 
 class BskyTest < ActiveSupport::TestCase
+  def test_links_to_the_did_when_the_primary_handle_cannot_be_verified
+    assert_links_to_did("bsky_unverified_handle")
+  end
+
+  def test_links_to_the_did_when_a_service_endpoint_cannot_be_parsed
+    assert_links_to_did("bsky_invalid_service")
+  end
+
   def test_bsky_syndication
     user = New.create(User, email: "user@example.com")
     feed = fake_feed_from(user, "2025-01-28-justin.searls.co.atom.xml")
@@ -66,5 +74,19 @@ class BskyTest < ActiveSupport::TestCase
     assert_equal "at://did:plc:vvwq23uzqcsoekea65qzdddk/app.bsky.feed.post/3lk7litc2yu2y", crosspost.remote_id
     assert_equal "https://bsky.app/profile/alharrington.bsky.social/post/3lk7litc2yu2y", crosspost.url
     assert_equal "Two words: POSSE Party usher.dev/…", crosspost.content
+  end
+
+  private
+
+  def assert_links_to_did(cassette)
+    crosspost = crossposts(:admin_bsky_crosspost)
+    session = Struct.new(:pds, :access_token, :did).new("https://bsky.social", "test", "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa")
+
+    perfect_vcr_match(cassette, except: [:headers, :body]) do
+      assert_predicate Platforms::Bsky::CreatesPost.new.create(crosspost, session, {"text" => "Test"}), :success?
+    end
+
+    assert_equal "published", crosspost.reload.status
+    assert_equal "https://bsky.app/profile/#{session.did}/post/abc", crosspost.url
   end
 end

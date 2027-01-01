@@ -1,6 +1,6 @@
 class Platforms::Youtube
   class ExchangesYoutubeToken
-    Result = Struct.new(:success?, :message, :account, :error, keyword_init: true)
+    Result = Struct.new(:success?, :message, :account, :error)
 
     def exchange(authorization_code, state)
       account = find_account_by_state(state)

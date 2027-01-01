@@ -1,5 +1,5 @@
 class DeterminesProvenanceOfCrosspostConfig
-  Provenance = Struct.new(:defaults, :sources, keyword_init: true) do
+  Provenance = Struct.new(:defaults, :sources) do
     def default(key)
       defaults[key]
     end

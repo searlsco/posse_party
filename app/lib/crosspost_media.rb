@@ -1,4 +1,4 @@
-CrosspostMedia = Struct.new(:type, :url, :poster_url, :alt, keyword_init: true) do
+CrosspostMedia = Struct.new(:type, :url, :poster_url, :alt) do
   def image?
     type == "image"
   end

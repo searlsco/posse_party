@@ -2,7 +2,7 @@ require_relative "identifies_ip_host"
 require_relative "parses_env_boolean"
 
 class DeterminesHostSettings
-  Result = Struct.new(:force_ssl, :protocol, :cookies_secure, keyword_init: true)
+  Result = Struct.new(:force_ssl, :protocol, :cookies_secure)
 
   def initialize
     @identifies_ip_host = IdentifiesIpHost.new

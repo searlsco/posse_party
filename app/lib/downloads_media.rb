@@ -4,7 +4,7 @@ class DownloadsMedia
   # Leave room to resize ordinary source photos, independently of platform upload limits.
   MAX_IMAGE_BYTES = 50.megabytes
 
-  Download = Struct.new(:file, :content_type, :size, keyword_init: true) do
+  Download = Struct.new(:file, :content_type, :size) do
     def bytes
       file.rewind
       file.read

@@ -1,5 +1,5 @@
 class ExtractsTextFromSimulatedEmail
-  Result = Struct.new(:text, :refs, keyword_init: true)
+  Result = Struct.new(:text, :refs)
 
   def extract(mail:, method:, params: {})
     preview = mail.with(params).public_send(method)
