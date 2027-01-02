@@ -8,6 +8,8 @@ Before you start, make sure you’ve created a Meta app with the Threads use cas
 
 - `Access Token` generated for your Threads user via the Threads use case
 
+Already publishing to Threads? [Grant permission to delete old crossposts](#enable-automatic-deletion-on-an-existing-account).
+
 ## How to Set Up Your Account
 
 1. [Enable Threads permissions for testing](#1-enable-threads-permissions-for-testing)
@@ -43,7 +45,7 @@ Before you start, make sure you’ve created a Meta app with the Threads use cas
 
 ![Threads app settings with App ID and App Secret](../images/threads-4.png)
 
-[Aside: even though POSSE Party doesn’t implement an interactive OAuth flow for Threads, if you wish to change the app’s display name, Meta will require you to enter callback URLs to pass form validation—in my case, I just entered dummy ones below.]
+If you use the [manual authorisation steps](#request-the-permissions-explicitly), use a redirect URI on a domain you control.
 
 
 ### 3. Add and Approve a Threads Tester
@@ -116,6 +118,53 @@ Once saved, POSSE Party will be able to publish crossposts to your Threads accou
 
 ## Enable automatic deletion on an existing account
 
-1. In your Meta app, [customise the Threads use case](#1-enable-threads-permissions-for-testing). Keep the publishing permissions and add [the deletion permission](https://developers.facebook.com/documentation/threads/posts/delete-posts/) and any [insights permission](https://developers.facebook.com/documentation/threads/insights) you need.
-2. [Generate a new token](#4-generate-a-test-user-access-token) for the same Threads tester and approve the additional permissions. Refreshing the old token keeps its existing permissions.
-3. In POSSE Party, open **Accounts**, select your Threads account and replace **Access Token**. Review the age preview, enable **Automatic deletion** and click **Save Account**. POSSE Party checks the tester token before saving.
+**Ready for testing** means your app can ask for a permission. Your Threads account still has to grant it. If POSSE Party says “Your Threads token is missing threads_delete”, the **User Token Generator** may have issued another publishing token without deletion access. Refreshing it keeps the same permissions.
+
+1. In [Meta for Developers](https://developers.facebook.com/apps/), open the same app and choose **Use cases → Customise → Access the Threads API → Permissions and features**.
+2. Keep `threads_basic` and `threads_content_publish`. Add [`threads_delete`](https://developers.facebook.com/documentation/threads/posts/delete-posts/) and, if you use either the likes or reposts threshold, [`threads_manage_insights`](https://developers.facebook.com/documentation/threads/insights).
+3. Open [Graph API Explorer](https://developers.facebook.com/tools/explorer/), select your app and switch the API host to Threads. If you can select all the permissions from step 2, select them, click **Generate Threads Access Token** and approve access as the same Threads tester. Copy the short-lived token and [exchange it for a long-lived token](#get-a-long-lived-token).
+4. If the Explorer doesn't offer `threads_delete` or the token still lacks it, request the permissions explicitly using the steps below.
+
+### Request the permissions explicitly
+
+1. Open **Settings** in the Threads use case. Under **Valid OAuth Redirect URIs**, add an HTTPS URL on a domain you control, such as `https://YOUR_HOST/threads/callback`. Save it and check whether Meta added a trailing slash.
+2. Copy the following [authorisation URL](https://developers.facebook.com/docs/threads/get-started/get-access-tokens-and-permissions/) into your browser. Replace `THREADS_APP_ID` with your **Threads App ID** and `YOUR_HOST` with your hostname. Match the saved redirect URI exactly. For age alone, remove `,threads_manage_insights`.
+
+```text
+https://threads.com/oauth/authorize?client_id=THREADS_APP_ID&redirect_uri=https%3A%2F%2FYOUR_HOST%2Fthreads%2Fcallback&response_type=code&scope=threads_basic,threads_content_publish,threads_delete,threads_manage_insights
+```
+
+3. Sign in as the Threads tester who publishes the crossposts and approve the requested access. **This is where you grant the new permission.**
+4. The callback page may show a 404. Copy only the `code` value from the address bar, stopping before any `&` or `#_`. Keep the URL and code private.
+5. In a private terminal, replace the app ID and redirect URI below. Run the commands one at a time. Paste the **Threads app secret** from Settings and the code at the hidden prompts. Use the plain HTTPS URL for the redirect URI.
+
+```sh
+printf 'Threads app secret: ' && read -rs THREADS_SECRET && echo
+printf 'Authorisation code: ' && read -rs THREADS_CODE && echo
+curl -sS https://graph.threads.com/oauth/access_token --config - <<EOF
+data-urlencode = "client_id=THREADS_APP_ID"
+data-urlencode = "client_secret=$THREADS_SECRET"
+data-urlencode = "grant_type=authorization_code"
+data-urlencode = "redirect_uri=https://YOUR_HOST/threads/callback"
+data-urlencode = "code=$THREADS_CODE"
+EOF
+```
+
+Copy the `access_token` value from the response. It expires in an hour.
+
+### Get a long-lived token
+
+Use [Meta’s token exchange](https://developers.facebook.com/documentation/threads/get-started/long-lived-tokens) to get a token POSSE Party can refresh. In a private terminal, run the first line if you haven't already entered the **Threads app secret** in this session. Paste the short-lived token at the second prompt.
+
+```sh
+printf 'Threads app secret: ' && read -rs THREADS_SECRET && echo
+printf 'Short-lived access token: ' && read -rs THREADS_TOKEN && echo
+curl -sS --get https://graph.threads.com/access_token --config - <<EOF
+data-urlencode = "grant_type=th_exchange_token"
+data-urlencode = "client_secret=$THREADS_SECRET"
+data-urlencode = "access_token=$THREADS_TOKEN"
+EOF
+unset THREADS_SECRET THREADS_CODE THREADS_TOKEN
+```
+
+In POSSE Party, open **Accounts → Threads** and replace **Access Token** with the new `access_token` from this last response. Review the age preview, enable **Automatic deletion** and click **Save Account**. POSSE Party checks the token before saving. The app secret stays out of POSSE Party.
